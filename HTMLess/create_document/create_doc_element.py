@@ -4,6 +4,7 @@ from xml.etree import ElementTree as Doc
 from HTMLess.config import (
     ATTRS_KEY,
     CLASS_KEY,
+    CLASS_SEP,
     CONTENT_KEY,
     DEFAULT_TAG,
     TAG_KEY
@@ -17,7 +18,6 @@ Attrs: TypeAlias = dict[str, str]
 Content: TypeAlias = list[Doc.Element]
 
 CLASS_ATTR_KEY = 'class'
-CLASS_SEP = ' '
 
 
 def _get_tag(tag: Any) -> Tag:
