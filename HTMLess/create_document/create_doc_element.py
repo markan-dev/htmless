@@ -3,7 +3,7 @@ from xml.etree import ElementTree as Doc
 
 from HTMLess.config import (
     ATTRS_KEY,
-    CLASS_KEY,
+    CLASS_ATTRS_KEY, CLASS_KEY,
     CLASS_SEP,
     CONTENT_KEY,
     DEFAULT_TAG,
@@ -16,8 +16,6 @@ Tag: TypeAlias = str
 Class: TypeAlias = set[str]
 Attrs: TypeAlias = dict[str, str]
 Content: TypeAlias = list[Doc.Element]
-
-CLASS_ATTR_KEY = 'class'
 
 
 def _get_tag(tag: Any) -> Tag:
@@ -57,10 +55,10 @@ def _get_content(content: Any) -> Content:
 
 
 def _merge_class(attrs: Attrs, class_: Class) -> None:
-    attrs_class_ = _get_class(attrs.get(CLASS_ATTR_KEY))
+    attrs_class_ = _get_class(attrs.get(CLASS_ATTRS_KEY))
     class_ = class_.union(attrs_class_)
     if class_:
-        attrs[CLASS_ATTR_KEY] = CLASS_SEP.join(class_)
+        attrs[CLASS_ATTRS_KEY] = CLASS_SEP.join(class_)
 
 
 def _create_dict_doc_element(elem: dict) -> Doc.Element:

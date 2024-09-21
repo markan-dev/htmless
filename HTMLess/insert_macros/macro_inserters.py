@@ -2,7 +2,7 @@ from typing import Any
 
 from .types import Key, Node, NodePath
 from .utils import open_node_dir
-from ..config import CLASS_KEY, CLASS_SEP
+from ..config import CLASS_ATTRS_KEY, CLASS_KEY, CLASS_SEP
 
 
 def insert_value_macro(
@@ -11,7 +11,7 @@ def insert_value_macro(
 
 
 def _merge_str(root_dict: dict, key: Key, value: Any) -> None:
-    if isinstance(value, str) and key == CLASS_KEY:
+    if isinstance(value, str) and key in [CLASS_KEY, CLASS_ATTRS_KEY]:
         root_dict[key] = root_dict[key] + CLASS_SEP + value
     elif isinstance(value, list):
         root_dict[key] = [root_dict[key]] + value
