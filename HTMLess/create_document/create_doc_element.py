@@ -43,16 +43,27 @@ def _get_attrs(attrs: Any) -> Attrs:
     return {}
 
 
+def _has_special_key(content: dict) -> bool:
+    return any(
+        key in [TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY] for key in content)
+
+
+def _is_named_child(elem: Any) -> bool:
+    return (
+        isinstance(elem, dict)
+        and len(elem) == 1
+        and not _has_special_key(elem)
+    )
+
+
 def _get_content(content: Any) -> Content:
-    if isinstance(content, dict):
-        contains_special_key = any(
-            key in [TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY]
-            for key in content
-        )
-        if not contains_special_key:
-            content = list(content.values())
+    if isinstance(content, dict) and not _has_special_key(content):
+        content = list(content.values())
     if not isinstance(content, list):
         content = [content]
+    for index, elem in enumerate(content):
+        if _is_named_child(elem):
+            content[index] = elem[list(elem.keys())[0]]
     return [
         create_doc_element(elem)
         for elem in content if isinstance(elem, Element)
