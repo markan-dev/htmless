@@ -7,19 +7,24 @@ from HTMLess.config import (
     CLASS_SEP,
     CONTENT_KEY,
     DEFAULT_TAG,
-    TAG_KEY
+    TAG_KEY, TEXT_KEY
 )
 
-Element: TypeAlias = dict | str
+Element: TypeAlias = dict
 
 Tag: TypeAlias = str
+Text: TypeAlias = str
 Class: TypeAlias = set[str]
 Attrs: TypeAlias = dict[str, str]
 Content: TypeAlias = list[Doc.Element]
 
 
 def _get_tag(tag: Any) -> Tag:
-    return tag if isinstance(tag, str) else DEFAULT_TAG
+    return tag if isinstance(tag, Tag) else DEFAULT_TAG
+
+
+def _get_text(text: Any) -> Text:
+    return text if isinstance(text, Text) else ''
 
 
 def _get_class(class_: Any) -> Class:
@@ -61,25 +66,15 @@ def _merge_class(attrs: Attrs, class_: Class) -> None:
         attrs[CLASS_ATTRS_KEY] = CLASS_SEP.join(class_)
 
 
-def _create_dict_doc_element(elem: dict) -> Doc.Element:
+def create_doc_element(elem: Element) -> Doc.Element:
     tag = _get_tag(elem.get(TAG_KEY))
+    text = _get_text(elem.get(TEXT_KEY))
     class_ = _get_class(elem.get(CLASS_KEY))
     attrs = _get_attrs(elem.get(ATTRS_KEY))
     content = _get_content(elem.get(CONTENT_KEY))
     _merge_class(attrs, class_)
     tag = Doc.Element(tag, attrs)
+    tag.text = text
     for child in content:
         tag.append(child)
     return tag
-
-
-def _create_str_doc_element(elem: str) -> Doc.Element:
-    text_elem = Doc.Element('span')
-    text_elem.text = elem
-    return text_elem
-
-
-def create_doc_element(elem: Element) -> Doc.Element:
-    if isinstance(elem, str):
-        return _create_str_doc_element(elem)
-    return _create_dict_doc_element(elem)
