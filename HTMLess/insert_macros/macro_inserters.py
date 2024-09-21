@@ -48,7 +48,7 @@ def _merge_any(root_dict: dict, key: Key, value: Any) -> None:
 
 def _merge_dicts(root_dict: dict, macro_node: dict) -> None:
     for key, value in macro_node.items():
-        if key not in root_dict or root_dict[key] is None:
+        if key not in root_dict or root_dict[key] == '':
             root_dict[key] = value
         else:
             _merge_any(root_dict, key, value)
