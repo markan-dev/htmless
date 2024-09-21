@@ -27,13 +27,13 @@ def _merge_list(lst: list, value: Any) -> None:
         lst.append(value)
 
 
-def _merge_dict(dct: dict, value: Any) -> None:
+def _merge_dict(root_dict: dict, key: Key, value: Any) -> None:
     if isinstance(value, str):
-        _merge_dicts(dct, {value: None})
+        _merge_dicts(root_dict[key], {value: None})
     elif isinstance(value, list):
-        _merge_dicts(dct, {key: None for key in value if isinstance(key, str)})
+        root_dict[key] = [root_dict[key]] + value
     elif isinstance(value, dict):
-        _merge_dicts(dct, value)
+        _merge_dicts(root_dict[key], value)
 
 
 def _merge_any(root_dict: dict, key: Key, value: Any) -> None:
@@ -43,7 +43,7 @@ def _merge_any(root_dict: dict, key: Key, value: Any) -> None:
     elif isinstance(root_value, list):
         _merge_list(root_value, value)
     elif isinstance(root_value, dict):
-        _merge_dict(root_value, value)
+        _merge_dict(root_dict, key, value)
 
 
 def _merge_dicts(root_dict: dict, macro_node: dict) -> None:
