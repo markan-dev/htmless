@@ -17,5 +17,7 @@ def serialize_node_values(node: Node) -> None:
             serialize_node_values(value)
         elif isinstance(value, bool):
             node[key] = str(value).lower()
-        elif value is not None:
+        elif value is None:
+            node[key] = ''
+        else:
             node[key] = str(value)
