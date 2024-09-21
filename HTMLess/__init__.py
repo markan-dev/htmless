@@ -1,2 +1,2 @@
-from .create_html.create_html import create_html
+from .create_document.create_document import create_document
 from .insert_macros.insert_macros import insert_macros

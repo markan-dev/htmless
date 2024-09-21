@@ -1,4 +1,5 @@
 .idea
 .venv
-input.*
-output.*
+/input.yaml
+/output.html
+/root.yaml

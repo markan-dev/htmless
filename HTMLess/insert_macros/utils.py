@@ -9,3 +9,11 @@ def open_node_dir(node: Node, path: NodePath) -> Node:
 
 def entries(obj: Node) -> NodeItems:
     return obj.items() if isinstance(obj, dict) else enumerate(obj)
+
+
+def serialize_node_values(node: Node) -> None:
+    for key, value in entries(node):
+        if isinstance(value, Node):
+            serialize_node_values(value)
+        elif value is not None:
+            node[key] = str(value)

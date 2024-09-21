@@ -9,6 +9,7 @@ from .macro_inserters import (
     merge_list_macro
 )
 from .types import MacroInserter, Node
+from .utils import serialize_node_values
 
 _is_in_keys = MacroFinder(dict, lambda dct: enumerate(dct.keys()))
 _is_in_list = MacroFinder(list, lambda lst: enumerate(lst))
@@ -33,9 +34,11 @@ def _insert_macros(
 
 
 def insert_macros(root_node: dict, macros_node: dict) -> None:
+    serialize_node_values(root_node)
+    serialize_node_values(macros_node)
     dict_macros = get_macros_of_type(macros_node, dict)
     list_macros = get_macros_of_type(macros_node, list)
-    value_macros = get_macros_of_type(macros_node, str | int | float)
+    value_macros = get_macros_of_type(macros_node, str)
     bound_insert_macros = partial(_insert_macros, root_node)
     bound_insert_macros(dict_macros, _is_in_values, insert_value_macro)
     bound_insert_macros(list_macros, _is_in_values, insert_value_macro)

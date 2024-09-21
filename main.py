@@ -2,14 +2,13 @@ from pathlib import Path
 
 import yaml
 
-from HTMLess import create_html
-from HTMLess import insert_macros
+from HTMLess import create_document, insert_macros
 
 INPUT_PATH = Path('input.yaml')
+ROOT_NODE_PATH = Path('root.yaml')
 OUTPUT_PATH = Path('output.html')
 MACROS_KEY = 'MACROS'
 HTML_KEY = 'HTML'
-
 
 def _read_input(file_path: Path) -> dict:
     with file_path.open('r') as file:
@@ -17,19 +16,24 @@ def _read_input(file_path: Path) -> dict:
 
 
 def _save_output(output: str, file_path: Path) -> None:
-    file_path.parent.mkdir(parents=True, exist_ok=True)
     file_path.write_text(output)
 
 
+def _save_root_node(root_node: dict, file_path: Path) -> None:
+    with file_path.open('w') as file:
+        yaml.safe_dump(root_node, file, sort_keys=False, encoding='unicode')
+
+
 def main() -> None:
-    tree = _read_input(INPUT_PATH)
-    root_node = tree.get(HTML_KEY)
-    macros_node = tree.get(MACROS_KEY)
+    input_dict = _read_input(INPUT_PATH)
+    root_node = input_dict.get(HTML_KEY)
+    macros_node = input_dict.get(MACROS_KEY)
     html = ''
     if isinstance(root_node, dict):
         if isinstance(macros_node, dict):
             insert_macros(root_node, macros_node)
-        html = create_html(root_node)
+        html = create_document(root_node)
+        _save_root_node(root_node, ROOT_NODE_PATH)
     _save_output(html, OUTPUT_PATH)
 
 
