@@ -16,7 +16,7 @@ def _merge_str(root_dict: dict, key: Key, value: Any) -> None:
     elif isinstance(value, list):
         root_dict[key] = [root_dict[key]] + value
     elif isinstance(value, dict):
-        root_dict[key] = {root_dict[key]: None}
+        root_dict[key] = {root_dict[key]: ''}
         _merge_dicts(root_dict[key], value)
 
 
@@ -29,7 +29,7 @@ def _merge_list(lst: list, value: Any) -> None:
 
 def _merge_dict(root_dict: dict, key: Key, value: Any) -> None:
     if isinstance(value, str):
-        _merge_dicts(root_dict[key], {value: None})
+        _merge_dicts(root_dict[key], {value: ''})
     elif isinstance(value, list):
         root_dict[key] = [root_dict[key]] + value
     elif isinstance(value, dict):

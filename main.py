@@ -32,8 +32,8 @@ def main() -> None:
     if isinstance(root_node, dict):
         if isinstance(macros_node, dict):
             insert_macros(root_node, macros_node)
-        html = create_document(root_node)
         _save_root_node(root_node, ROOT_NODE_PATH)
+        html = create_document(root_node)
     _save_output(html, OUTPUT_PATH)
 
 
