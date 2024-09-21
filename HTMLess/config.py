@@ -1,4 +1,4 @@
-STR_MACRO_INSERTER_SEPARATOR = ' '
+STR_MACRO_SEP = ' '
 
 TAG_KEY = 'tag'
 CLASS_KEY = 'class'
