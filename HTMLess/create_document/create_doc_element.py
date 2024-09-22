@@ -87,6 +87,18 @@ def _merge_class(attrs_class: str, class_: set[str]) -> str:
     return CLASS_SEP.join(class_.union(attrs_class_))
 
 
+def _create_tag(
+        tag: str,
+        attrs: dict[str, str],
+        text: str,
+        content: list[dict]) -> Doc.Element:
+    tag = Doc.Element(tag, attrs)
+    tag.text = text
+    for child in content:
+        tag.append(create_doc_element(child))
+    return tag
+
+
 def create_doc_element(elem: dict) -> Doc.Element:
     tag = _get_tag(elem.get(TAG_KEY))
     text = _get_text(elem.get(TEXT_KEY))
@@ -95,8 +107,4 @@ def create_doc_element(elem: dict) -> Doc.Element:
     content = _get_content(elem.get(CONTENT_KEY))
     if class_:
         attrs[CLASS_ATTR_KEY] = _merge_class(attrs.get(CLASS_ATTR_KEY), class_)
-    tag = Doc.Element(tag, attrs)
-    tag.text = text
-    for child in content:
-        tag.append(create_doc_element(child))
-    return tag
+    return _create_tag(tag, attrs, text, content)
