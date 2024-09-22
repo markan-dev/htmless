@@ -14,12 +14,12 @@ def entries(node: Node) -> NodeItems:
     return node.items() if isinstance(node, dict) else enumerate(node)
 
 
-def _serialize_value(value: Any) -> str:
-    if value is None:
+def _serialize(obj: Any) -> str:
+    if obj is None:
         return ''
-    if isinstance(value, bool):
-        return str(value).lower()
-    return str(value)
+    if isinstance(obj, bool):
+        return str(obj).lower()
+    return str(obj)
 
 
 def serialize_node_values(node: Node) -> None:
@@ -27,34 +27,40 @@ def serialize_node_values(node: Node) -> None:
         if isinstance(value, Node):
             serialize_node_values(value)
         else:
-            node[key] = _serialize_value(value)
+            node[key] = _serialize(value)
 
 
 
-def has_special_key(content: dict) -> bool:
+def has_special_key(dct: dict) -> bool:
     return any(
-        key in [TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY] for key in content)
-
-
-def is_named_child(elem: Any) -> bool:
-    return (
-        isinstance(elem, dict)
-        and not has_special_key(elem)
-        and len(elem) == 1
+        key in [TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY]
+        for key in dct
     )
 
 
-def get_named_child_name(elem: dict) -> str:
-    return list(elem.keys())[0]
+def is_one_key_dict(obj: Any) -> bool:
+    return isinstance(obj, dict) and len(obj) == 1
 
 
-def get_named_child(elem: dict) -> str:
-    return elem[get_named_child_name(elem)]
+def is_named_child(obj: Any) -> bool:
+    return is_one_key_dict(obj) and not has_special_key(obj)
+
+
+def get_first_key(dct: dict) -> str:
+    return tuple(dct.keys())[0]
+
+
+def get_first_value(dct: dict) -> str:
+    return tuple(dct.values())[0]
+
+
+def get_first_item(dct: dict) -> tuple[Any, Any]:
+    return tuple(dct.items())[0]
 
 
 def get_named_child_indexes(lst: list) -> dict[str, int]:
     named_childs_names = {}
     for key, elem in enumerate(lst):
         if is_named_child(elem):
-            named_childs_names[get_named_child_name(elem)] = key
+            named_childs_names[get_first_key(elem)] = key
     return named_childs_names
