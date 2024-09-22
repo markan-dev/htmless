@@ -9,6 +9,11 @@ from HTMLess.config import (
     DEFAULT_TAG,
     TAG_KEY, TEXT_KEY
 )
+from HTMLess.insert_macros.utils import (
+    get_named_child,
+    has_special_key,
+    is_named_child,
+)
 
 Element: TypeAlias = dict
 
@@ -35,35 +40,35 @@ def _get_class(class_: Any) -> Class:
     return set()
 
 
+def _get_list_attrs(lst: list) -> Attrs:
+    attrs = {}
+    for attr in lst:
+        if isinstance(attr, str):
+            attrs[attr] = ''
+        if isinstance(attr, dict) and len(attr) == 1:
+            key = list(attr.keys())[0]
+            attrs[key] = attr[key]
+    return attrs
+
+
 def _get_attrs(attrs: Any) -> Attrs:
     if isinstance(attrs, str):
-        attrs = {attrs: ''}
+        return {attrs: ''}
+    if isinstance(attrs, list):
+        return _get_list_attrs(attrs)
     if isinstance(attrs, dict):
         return {k: v for k, v in attrs.items() if isinstance(v, str)}
     return {}
 
 
-def _has_special_key(content: dict) -> bool:
-    return any(
-        key in [TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY] for key in content)
-
-
-def _is_named_child(elem: Any) -> bool:
-    return (
-        isinstance(elem, dict)
-        and len(elem) == 1
-        and not _has_special_key(elem)
-    )
-
-
 def _get_content(content: Any) -> Content:
-    if isinstance(content, dict) and not _has_special_key(content):
+    if isinstance(content, dict) and not has_special_key(content):
         content = list(content.values())
     if not isinstance(content, list):
         content = [content]
     for index, elem in enumerate(content):
-        if _is_named_child(elem):
-            content[index] = elem[list(elem.keys())[0]]
+        if is_named_child(elem):
+            content[index] = get_named_child(elem)
     return [
         create_doc_element(elem)
         for elem in content if isinstance(elem, Element)

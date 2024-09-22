@@ -3,7 +3,7 @@ TEXT_KEY = 'text'
 CLASS_KEY = 'class'
 ATTRS_KEY = 'attrs'
 CONTENT_KEY = 'content'
-DEFAULT_TAG = 'div'
+DEFAULT_TAG = 'tag'
 
 CLASS_SEP = ' '
 CLASS_ATTRS_KEY = 'class'

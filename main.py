@@ -5,7 +5,7 @@ import yaml
 from HTMLess import create_document, insert_macros
 
 INPUT_PATH = Path('input.yaml')
-ROOT_NODE_PATH = Path('root.yaml')
+PREPARED_INPUT_PATH = Path('prepared_input.yaml')
 OUTPUT_PATH = Path('output.html')
 MACROS_KEY = 'MACROS'
 HTML_KEY = 'HTML'
@@ -32,7 +32,7 @@ def main() -> None:
     if isinstance(root_node, dict):
         if isinstance(macros_node, dict):
             insert_macros(root_node, macros_node)
-        _save_root_node(root_node, ROOT_NODE_PATH)
+        _save_root_node(root_node, PREPARED_INPUT_PATH)
         html = create_document(root_node)
     _save_output(html, OUTPUT_PATH)
 
