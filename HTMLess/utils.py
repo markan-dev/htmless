@@ -1,7 +1,7 @@
 from typing import Any
 
-from .types import Node, NodeItems, NodePath
-from ..config import ATTRS_KEY, CLASS_KEY, CONTENT_KEY, TAG_KEY
+from HTMLess.config import ATTRS_KEY, CLASS_KEY, CONTENT_KEY, TAG_KEY
+from HTMLess.insert_macros.types import Node, NodeItems, NodePath
 
 
 def open_node_dir(node: Node, path: NodePath) -> Node:
@@ -14,16 +14,21 @@ def entries(node: Node) -> NodeItems:
     return node.items() if isinstance(node, dict) else enumerate(node)
 
 
+def _serialize_value(value: Any) -> str:
+    if value is None:
+        return ''
+    if isinstance(value, bool):
+        return str(value).lower()
+    return str(value)
+
+
 def serialize_node_values(node: Node) -> None:
     for key, value in entries(node):
         if isinstance(value, Node):
             serialize_node_values(value)
-        elif isinstance(value, bool):
-            node[key] = str(value).lower()
-        elif value is None:
-            node[key] = ''
         else:
-            node[key] = str(value)
+            node[key] = _serialize_value(value)
+
 
 
 def has_special_key(content: dict) -> bool:

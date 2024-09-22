@@ -1,6 +1,6 @@
 from .macro_finder import MacroFinder
 from .types import Node, NodePath
-from .utils import entries
+from ..utils import entries
 
 
 def find_sub_nodes(

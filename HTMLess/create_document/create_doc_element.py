@@ -1,7 +1,7 @@
 from typing import Any, TypeAlias
 from xml.etree import ElementTree as Doc
 
-from HTMLess.config import (
+from ..config import (
     ATTRS_KEY,
     CLASS_ATTRS_KEY, CLASS_KEY,
     CLASS_SEP,
@@ -9,11 +9,7 @@ from HTMLess.config import (
     DEFAULT_TAG,
     TAG_KEY, TEXT_KEY
 )
-from HTMLess.insert_macros.utils import (
-    get_named_child,
-    has_special_key,
-    is_named_child,
-)
+from ..utils import get_named_child, has_special_key, is_named_child
 
 Element: TypeAlias = dict
 

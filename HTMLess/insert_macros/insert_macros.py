@@ -9,7 +9,7 @@ from .macro_inserters import (
     merge_list_macro
 )
 from .types import MacroInserter, Node
-from .utils import serialize_node_values
+from ..utils import serialize_node_values
 
 _is_in_keys = MacroFinder(dict, lambda dct: enumerate(dct.keys()))
 _is_in_list = MacroFinder(list, lambda lst: enumerate(lst))
