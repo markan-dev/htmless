@@ -5,5 +5,6 @@ ATTRS_KEY = 'attrs'
 CONTENT_KEY = 'content'
 DEFAULT_TAG = 'div'
 
-CLASS_SEP = ' '
+DOCUMENT_PREFIX = '<!DOCTYPE html>\n'
 CLASS_ATTR_KEY = 'class'
+CLASS_SEP = ' '
