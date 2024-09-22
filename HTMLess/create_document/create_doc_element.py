@@ -12,8 +12,8 @@ from ..config import (
     TEXT_KEY,
 )
 from ..utils import (
-    get_first_item,
-    get_first_value,
+    first_item,
+    first_value,
     has_special_key,
     is_named_child,
     is_one_key_dict
@@ -53,13 +53,13 @@ def _get_attrs(obj: Any) -> dict[str, str]:
 
 def _get_child_or_none(obj: Any) -> dict | None:
     if is_named_child(obj):
-        obj = get_first_value(obj)
+        obj = first_value(obj)
     match obj:
         case str():
             return {TAG_KEY: obj}
         case list():
             return dict(
-                get_first_item(child) for child in obj
+                first_item(child) for child in obj
                 if is_one_key_dict(child)
             )
         case dict():

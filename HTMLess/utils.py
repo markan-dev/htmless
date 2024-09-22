@@ -30,7 +30,6 @@ def serialize_node_values(node: Node) -> None:
             node[key] = _serialize(value)
 
 
-
 def has_special_key(dct: dict) -> bool:
     return any(
         key in [TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY]
@@ -46,15 +45,15 @@ def is_named_child(obj: Any) -> bool:
     return is_one_key_dict(obj) and not has_special_key(obj)
 
 
-def get_first_key(dct: dict) -> str:
+def first_key(dct: dict) -> str:
     return tuple(dct.keys())[0]
 
 
-def get_first_value(dct: dict) -> str:
+def first_value(dct: dict) -> str:
     return tuple(dct.values())[0]
 
 
-def get_first_item(dct: dict) -> tuple[Any, Any]:
+def first_item(dct: dict) -> tuple[Any, Any]:
     return tuple(dct.items())[0]
 
 
@@ -62,5 +61,5 @@ def get_named_child_indexes(lst: list) -> dict[str, int]:
     named_childs_names = {}
     for key, elem in enumerate(lst):
         if is_named_child(elem):
-            named_childs_names[get_first_key(elem)] = key
+            named_childs_names[first_key(elem)] = key
     return named_childs_names
