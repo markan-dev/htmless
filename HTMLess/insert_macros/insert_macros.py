@@ -1,6 +1,5 @@
-from collections.abc import Callable
 from functools import partial
-from typing import Any
+from typing import Any, Callable
 
 from .find_sub_nodes import find_sub_nodes
 from .macro_finder import MacroFinder
@@ -10,7 +9,7 @@ from .macro_inserters import (
     merge_list_macro,
 )
 from ..types import NodePath
-from ..utils import dict_of_values_type
+from ..utils import get_dict_of_values_type
 
 _is_in_keys = MacroFinder(dict, lambda dct: enumerate(dct.keys()))
 _is_in_list = MacroFinder(list, lambda lst: enumerate(lst))
@@ -41,9 +40,9 @@ def _insert_separed_macros(
 
 
 def insert_macros(root: dict, macros: dict) -> None:
-    dict_macros = dict_of_values_type(macros, dict)
-    list_macros = dict_of_values_type(macros, list)
-    value_macros = dict_of_values_type(macros, str)
+    dict_macros = get_dict_of_values_type(macros, dict)
+    list_macros = get_dict_of_values_type(macros, list)
+    value_macros = get_dict_of_values_type(macros, str)
     macro_inserter = partial(_insert_macro, root)
     _insert_separed_macros(
         macro_inserter, value_macros, list_macros, dict_macros)

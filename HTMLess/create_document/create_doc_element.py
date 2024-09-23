@@ -12,10 +12,11 @@ from ..config import (
     TEXT_KEY,
 )
 from ..utils import (
-    dict_of_values_type,
+    first_item,
     first_value,
+    get_dict_of_values_type,
     has_special_key,
-    is_named_child,
+    is_one_key_dict,
     list_to_dict,
 )
 
@@ -41,19 +42,36 @@ def _get_class(obj: Any) -> set[str]:
     return set()
 
 
+def _get_attr_or_none(obj: Any) -> tuple[str, str] | None:
+    match obj:
+        case str():
+            return obj, ''
+        case dict():
+            if is_one_key_dict(obj):
+                return first_item(obj)
+    return None
+
+
+def _get_list_attrs(lst: list) -> dict[str, str]:
+    return dict(filter(
+        lambda e: e is not None,
+        (_get_attr_or_none(elem) for elem in lst)
+   ))
+
+
 def _get_attrs(obj: Any) -> dict[str, str]:
     match obj:
         case str():
             return {obj: ''}
         case list():
-            return {attr: '' for attr in obj}
+            return _get_list_attrs(obj)
         case dict():
-            return dict_of_values_type(obj, str)
+            return get_dict_of_values_type(obj, str)
     return {}
 
 
 def _get_child_or_none(obj: Any) -> dict | None:
-    if is_named_child(obj):
+    if is_one_key_dict(obj) and not has_special_key(obj):
         obj = first_value(obj)
     match obj:
         case str():
@@ -76,8 +94,10 @@ def _get_content_list(obj: Any) -> list:
 
 
 def _get_content(obj: Any) -> list[dict]:
-    children = [_get_child_or_none(elem) for elem in _get_content_list(obj)]
-    return list(filter(lambda elem: isinstance(elem, dict), children))
+    return list(filter(
+        lambda elem: isinstance(elem, dict),
+        (_get_child_or_none(elem) for elem in _get_content_list(obj))
+    ))
 
 
 def _merge_class(attrs_class: str, class_: set[str]) -> str:

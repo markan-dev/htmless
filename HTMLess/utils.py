@@ -22,7 +22,7 @@ def serialize(obj: Any) -> str:
     return str(obj)
 
 
-def dict_of_values_type(macros: dict, cls: type) -> Node:
+def get_dict_of_values_type(macros: dict, cls: type) -> Node:
     return {
         k: v for k, v in macros.items()
         if isinstance(v, cls)
@@ -36,6 +36,14 @@ def list_to_dict(lst: list) -> dict:
     )
 
 
+def get_one_key_dict_indexes(lst: list) -> dict[str, int]:
+    dicts = {}
+    for index, elem in enumerate(lst):
+        if is_one_key_dict(elem):
+            dicts[first_key(elem)] = index
+    return dicts
+
+
 def serialize_node_values(node: Node) -> None:
     for key, value in entries(node):
         if isinstance(value, Node):
@@ -46,17 +54,13 @@ def serialize_node_values(node: Node) -> None:
 
 def has_special_key(dct: dict) -> bool:
     return any(
-        key in [TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY]
+        key in (TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY)
         for key in dct
     )
 
 
 def is_one_key_dict(obj: Any) -> bool:
     return isinstance(obj, dict) and len(obj) == 1
-
-
-def is_named_child(obj: Any) -> bool:
-    return is_one_key_dict(obj) and not has_special_key(obj)
 
 
 def first_key(dct: dict) -> str:
