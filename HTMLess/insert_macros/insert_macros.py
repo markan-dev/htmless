@@ -5,8 +5,8 @@ from .find_sub_nodes import find_sub_nodes
 from .macro_finder import MacroFinder
 from .macro_inserters import (
     insert_any_macro,
-    merge_dict_macro,
-    merge_list_macro,
+    insert_dict_key_macro,
+    insert_list_item_macro,
 )
 from ..types import NodePath
 from ..utils import get_dict_of_values_type
@@ -34,8 +34,8 @@ def _insert_separed_macros(
     macro_inserter(dict_macros, _is_in_values, insert_any_macro)
     macro_inserter(list_macros, _is_in_values, insert_any_macro)
     macro_inserter(value_macros, _is_in_values, insert_any_macro)
-    macro_inserter(dict_macros, _is_in_keys, merge_dict_macro)
-    macro_inserter(list_macros, _is_in_list, merge_list_macro)
+    macro_inserter(dict_macros, _is_in_keys, insert_dict_key_macro)
+    macro_inserter(list_macros, _is_in_list, insert_list_item_macro)
     macro_inserter(value_macros, _is_in_list, insert_any_macro)
 
 

@@ -14,7 +14,7 @@ def insert_any_macro(root: dict, path: NodePath, macro: Any) -> None:
     open_node_dir(root, path)[path[-1]] = macro
 
 
-def merge_dict_macro(root: dict, path: NodePath, macro: dict) -> None:
+def insert_dict_key_macro(root: dict, path: NodePath, macro: dict) -> None:
     dct = open_node_dir(root, path)
     key = tuple(dct.keys())[path[-1]]
     del dct[key]
@@ -23,7 +23,7 @@ def merge_dict_macro(root: dict, path: NodePath, macro: dict) -> None:
     dct.update(merge_dicts(copy, macro))
 
 
-def merge_list_macro(root: dict, path: NodePath, macro: list) -> None:
+def insert_list_item_macro(root: dict, path: NodePath, macro: list) -> None:
     lst = open_node_dir(root, path)
     one_key_dicts_indexes = get_one_key_dict_indexes(lst)
     new_elements = []
