@@ -31,12 +31,13 @@ def _insert_separed_macros(
         value_macros: dict,
         list_macros: dict,
         dict_macros: dict) -> None:
+    macro_inserter(dict_macros, _is_in_keys, merge_dict_macro)
+    macro_inserter(dict_macros, _is_in_list, insert_any_macro)
+    macro_inserter(list_macros, _is_in_list, merge_list_macro)
+    macro_inserter(value_macros, _is_in_list, insert_any_macro)
     macro_inserter(dict_macros, _is_in_values, insert_any_macro)
     macro_inserter(list_macros, _is_in_values, insert_any_macro)
     macro_inserter(value_macros, _is_in_values, insert_any_macro)
-    macro_inserter(dict_macros, _is_in_keys, merge_dict_macro)
-    macro_inserter(list_macros, _is_in_list, merge_list_macro)
-    macro_inserter(value_macros, _is_in_list, insert_any_macro)
 
 
 def insert_macros(root: dict, macros: dict) -> None:
