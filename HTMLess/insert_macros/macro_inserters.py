@@ -17,8 +17,6 @@ def insert_any_macro(root: dict, path: NodePath, macro: Any) -> None:
 def merge_dict_macro(root: dict, path: NodePath, macro: dict) -> None:
     dct = open_node_dir(root, path)
     key = tuple(dct.keys())[path[-1]]
-    if isinstance(dct[key], dict):
-        dct.update(dct[key])
     del dct[key]
     copy = dct.copy()
     dct.clear()
