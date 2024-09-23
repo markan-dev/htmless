@@ -55,7 +55,7 @@ def _merge_any(obj: Any, other: Any, key: str) -> Any:
         case list():
             return _merge_list_with_any(obj, other)
         case dict():
-            return _merge_list_with_any(obj, other)
+            return _merge_dict_with_any(obj, other)
 
 
 def _merge_lists(lst: list, other: list) -> list:
