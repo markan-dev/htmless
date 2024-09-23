@@ -2,7 +2,7 @@ TAG_KEY = 'tag'
 TEXT_KEY = 'text'
 CLASS_KEY = 'class'
 ATTRS_KEY = 'attrs'
-CONTENT_KEY = 'content'
+CHILDREN_KEY = 'child'
 DEFAULT_TAG = 'div'
 
 DOCUMENT_PREFIX = '<!DOCTYPE html>\n'

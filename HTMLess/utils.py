@@ -1,6 +1,6 @@
 from typing import Any
 
-from .config import ATTRS_KEY, CLASS_KEY, CONTENT_KEY, TAG_KEY
+from .config import ATTRS_KEY, CHILDREN_KEY, CLASS_KEY, TAG_KEY
 from .types import Node, NodeItems, NodePath
 
 
@@ -58,7 +58,7 @@ def serialize_node_values(node: Node) -> None:
 
 def has_special_key(dct: dict) -> bool:
     return any(
-        key in (TAG_KEY, CLASS_KEY, ATTRS_KEY, CONTENT_KEY)
+        key in (TAG_KEY, CLASS_KEY, ATTRS_KEY, CHILDREN_KEY)
         for key in dct
     )
 

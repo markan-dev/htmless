@@ -3,10 +3,10 @@ MACROS:
     tag: html
     attrs:
       lang: en
-    content:
+    child:
     - head:
         tag: head
-        content:
+        child:
         - tag: meta
           attrs:
             charset: utf-8
