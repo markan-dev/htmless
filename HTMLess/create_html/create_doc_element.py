@@ -83,21 +83,13 @@ def _get_child_or_none(obj: Any) -> dict | None:
     return None
 
 
-def _get_children_list(obj: Any) -> list:
-    match obj:
-        case list():
-            return obj
-        case dict():
-            if not has_special_key(obj):
-                return list(obj.values())
-    return [obj]
-
-
 def _get_children(obj: Any) -> list[dict]:
-    return [
-        _get_child_or_none(elem) for elem in _get_children_list(obj)
-        if elem is not None
-    ]
+    if isinstance(obj, list):
+        return [
+            _get_child_or_none(elem) for elem in obj
+            if elem is not None
+        ]
+    return []
 
 
 def _merge_class(attrs_class: str, class_: set[str]) -> str:
