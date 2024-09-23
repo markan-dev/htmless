@@ -35,6 +35,7 @@ def _get_class(obj: Any) -> set[str]:
         case list():
             return {
                 cls for classes in obj
+                if isinstance(classes, str)
                 for cls in classes.split(CLASS_SEP)
             }
     return set()
