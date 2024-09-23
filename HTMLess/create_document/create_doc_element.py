@@ -12,11 +12,11 @@ from ..config import (
     TEXT_KEY,
 )
 from ..utils import (
-    first_item,
+    dict_of_values_type,
     first_value,
     has_special_key,
     is_named_child,
-    is_one_key_dict
+    list_to_dict,
 )
 
 
@@ -47,7 +47,7 @@ def _get_attrs(obj: Any) -> dict[str, str]:
         case list():
             return {attr: '' for attr in obj}
         case dict():
-            return {k: v for k, v in obj.items() if isinstance(v, str)}
+            return dict_of_values_type(obj, str)
     return {}
 
 
@@ -58,10 +58,7 @@ def _get_child_or_none(obj: Any) -> dict | None:
         case str():
             return {TAG_KEY: obj}
         case list():
-            return dict(
-                first_item(child) for child in obj
-                if is_one_key_dict(child)
-            )
+            return list_to_dict(obj)
         case dict():
             return obj
     return None
@@ -99,12 +96,12 @@ def _create_tag(
     return tag
 
 
-def create_doc_element(elem: dict) -> Doc.Element:
-    tag = _get_tag(elem.get(TAG_KEY))
-    text = _get_text(elem.get(TEXT_KEY))
-    class_ = _get_class(elem.get(CLASS_KEY))
-    attrs = _get_attrs(elem.get(ATTRS_KEY))
-    content = _get_content(elem.get(CONTENT_KEY))
+def create_doc_element(properties: dict) -> Doc.Element:
+    tag = _get_tag(properties.get(TAG_KEY))
+    text = _get_text(properties.get(TEXT_KEY))
+    class_ = _get_class(properties.get(CLASS_KEY))
+    attrs = _get_attrs(properties.get(ATTRS_KEY))
+    content = _get_content(properties.get(CONTENT_KEY))
     if class_:
         attrs[CLASS_ATTR_KEY] = _merge_class(attrs.get(CLASS_ATTR_KEY), class_)
     return _create_tag(tag, attrs, text, content)

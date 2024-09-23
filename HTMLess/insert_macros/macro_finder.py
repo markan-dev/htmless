@@ -1,11 +1,11 @@
-from typing import Any
+from typing import Any, Callable
 
-from .types import Key, NodePath, ValuesGetter
+from ..types import Key, NodeItems, NodePath
 
 
 class MacroFinder:
 
-    def __init__(self, cls: type, values_getter: ValuesGetter):
+    def __init__(self, cls: type, values_getter: Callable[[Any], NodeItems]):
         self._cls = cls
         self._values_getter = values_getter
 

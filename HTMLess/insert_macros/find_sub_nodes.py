@@ -1,5 +1,5 @@
 from .macro_finder import MacroFinder
-from .types import Node, NodePath
+from ..types import Node, NodePath
 from ..utils import entries
 
 

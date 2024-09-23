@@ -1,7 +1,7 @@
 from typing import Any
 
-from HTMLess.config import ATTRS_KEY, CLASS_KEY, CONTENT_KEY, TAG_KEY
-from HTMLess.insert_macros.types import Node, NodeItems, NodePath
+from .config import ATTRS_KEY, CLASS_KEY, CONTENT_KEY, TAG_KEY
+from .types import Node, NodeItems, NodePath
 
 
 def open_node_dir(node: Node, path: NodePath) -> Node:
@@ -14,7 +14,7 @@ def entries(node: Node) -> NodeItems:
     return node.items() if isinstance(node, dict) else enumerate(node)
 
 
-def _serialize(obj: Any) -> str:
+def serialize(obj: Any) -> str:
     if obj is None:
         return ''
     if isinstance(obj, bool):
@@ -22,12 +22,26 @@ def _serialize(obj: Any) -> str:
     return str(obj)
 
 
+def dict_of_values_type(macros: dict, cls: type) -> Node:
+    return {
+        k: v for k, v in macros.items()
+        if isinstance(v, cls)
+    }
+
+
+def list_to_dict(lst: list) -> dict:
+    return dict(
+        first_item(elem) for elem in lst
+        if is_one_key_dict(elem)
+    )
+
+
 def serialize_node_values(node: Node) -> None:
     for key, value in entries(node):
         if isinstance(value, Node):
             serialize_node_values(value)
         else:
-            node[key] = _serialize(value)
+            node[key] = serialize(value)
 
 
 def has_special_key(dct: dict) -> bool:
@@ -55,11 +69,3 @@ def first_value(dct: dict) -> str:
 
 def first_item(dct: dict) -> tuple[Any, Any]:
     return tuple(dct.items())[0]
-
-
-def get_named_child_indexes(lst: list) -> dict[str, int]:
-    named_childs_names = {}
-    for key, elem in enumerate(lst):
-        if is_named_child(elem):
-            named_childs_names[first_key(elem)] = key
-    return named_childs_names

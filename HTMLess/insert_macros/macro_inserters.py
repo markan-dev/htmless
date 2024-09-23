@@ -1,27 +1,25 @@
-from .types import Node, NodePath
+from ..merge_nodes.merge_nodes import merge_nodes
+from ..types import Node, NodePath
 from ..utils import open_node_dir
 
 
-def insert_value_macro(
-        root_node: dict, path: NodePath, macro_node: Node) -> None:
-    open_node_dir(root_node, path)[path[-1]] = macro_node
+def insert_value_macro(node: Node, path: NodePath, macro: Node) -> None:
+    open_node_dir(node, path)[path[-1]] = macro
 
 
-def merge_dict_macro(
-        root_node: dict, path: NodePath, macro_node: dict) -> None:
-    dct = open_node_dir(root_node, path)
-    key = list(dct.keys())[path[-1]]
+def merge_dict_macro(node: Node, path: NodePath, macro: dict) -> None:
+    dct = open_node_dir(node, path)
+    key = tuple(dct.keys())[path[-1]]
     if isinstance(dct[key], dict):
         dct.update(dct[key])
     del dct[key]
-    # copy = dct.copy()
-    # dct.clear()
-    # dct.update(_merge_dicts(copy, macro_node))
+    copy = dct.copy()
+    dct.clear()
+    dct.update(merge_nodes(copy, macro))
 
 
-def merge_list_macro(
-        root_node: dict, path: NodePath, macro_node: Node) -> None:
-    lst = open_node_dir(root_node, path)
+def merge_list_macro(node: Node, path: NodePath, macro: list) -> None:
+    lst = open_node_dir(node, path)
     del lst[path[-1]]
-    for elem in reversed(macro_node):
-        lst.insert(0, elem)
+    for elem in reversed(macro):
+        lst.insert(path[-1], elem)
