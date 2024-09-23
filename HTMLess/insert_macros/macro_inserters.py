@@ -22,7 +22,7 @@ def merge_dict_macro(root: dict, path: NodePath, macro: dict) -> None:
     del dct[key]
     copy = dct.copy()
     dct.clear()
-    dct.update(merge_dicts(macro, copy))
+    dct.update(merge_dicts(copy, macro))
 
 
 def merge_list_macro(root: dict, path: NodePath, macro: list) -> None:
@@ -32,7 +32,7 @@ def merge_list_macro(root: dict, path: NodePath, macro: list) -> None:
     for elem in reversed(macro):
         if is_one_key_dict(elem) and first_key(elem) in one_key_dicts_indexes:
             index = one_key_dicts_indexes[first_key(elem)]
-            lst[index] = merge_dicts(elem, lst[index])
+            lst[index] = merge_dicts(lst[index], elem)
         else:
             new_elements.append(elem)
     del lst[path[-1]]

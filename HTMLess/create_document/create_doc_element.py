@@ -32,7 +32,7 @@ def _get_text(obj: Any) -> str:
 def _get_class(obj: Any) -> set[str]:
     match obj:
         case str():
-            return obj.split(CLASS_SEP)
+            return set(obj.split(CLASS_SEP))
         case list():
             return {
                 cls for classes in obj

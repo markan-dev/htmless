@@ -22,12 +22,13 @@ def _save_output(output: str, file_path: Path) -> None:
 def main() -> None:
     input_ = _read_input(INPUT_PATH)
     root = input_.get(ROOT_KEY)
+    if not isinstance(root, Node):
+        root = {}
     macros = input_.get(MACROS_KEY)
     if not isinstance(macros, Node):
         macros = None
-    if isinstance(root, Node):
-        html = create_html(root, macros)
-        _save_output(html, OUTPUT_PATH)
+    html = create_html(root, macros)
+    _save_output(html, OUTPUT_PATH)
 
 
 if __name__ == '__main__':

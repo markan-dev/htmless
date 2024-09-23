@@ -31,9 +31,13 @@ def get_dict_of_values_type(macros: dict, cls: type) -> Node:
 
 def list_to_dict(lst: list) -> dict:
     return dict(
-        first_item(elem) for elem in lst
-        if is_one_key_dict(elem)
+        first_item(elem) if is_one_key_dict(elem) else (elem, '')
+        for elem in lst
     )
+
+
+def dict_to_list(dct: dict) -> list:
+    return [{k: v} for k, v in dct.items()]
 
 
 def get_one_key_dict_indexes(lst: list) -> dict[str, int]:
