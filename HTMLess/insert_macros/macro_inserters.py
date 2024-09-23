@@ -1,6 +1,6 @@
 from typing import Any
 
-from ..merge_dicts.merge_dicts import merge_dicts
+from .merge_dicts import merge_dicts
 from ..types import NodePath
 from ..utils import (
     first_key,

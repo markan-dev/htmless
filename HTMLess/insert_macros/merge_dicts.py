@@ -1,8 +1,12 @@
 from typing import Any
 
 from ..config import CLASS_ATTR_KEY, CLASS_KEY, CLASS_SEP
-from ..utils import dict_to_list, first_key, get_one_key_dict_indexes, \
-    is_one_key_dict
+from ..utils import (
+    dict_to_list,
+    first_key,
+    get_one_key_dict_indexes,
+    is_one_key_dict,
+)
 
 
 def merge_dicts(dct: dict, other: dict) -> dict:
