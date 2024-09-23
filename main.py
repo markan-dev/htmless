@@ -7,7 +7,7 @@ from HTMLess import Node, create_html
 INPUT_PATH = Path('input.yaml')
 OUTPUT_PATH = Path('output.html')
 MACROS_KEY = 'MACROS'
-HTML_KEY = 'HTML'
+ROOT_KEY = 'HTML'
 
 
 def _read_input(file_path: Path) -> dict:
@@ -21,12 +21,12 @@ def _save_output(output: str, file_path: Path) -> None:
 
 def main() -> None:
     input_ = _read_input(INPUT_PATH)
-    node = input_.get(HTML_KEY)
+    root = input_.get(ROOT_KEY)
     macros = input_.get(MACROS_KEY)
     if not isinstance(macros, Node):
         macros = None
-    if isinstance(node, Node):
-        html = create_html(node, macros)
+    if isinstance(root, Node):
+        html = create_html(root, macros)
         _save_output(html, OUTPUT_PATH)
 
 

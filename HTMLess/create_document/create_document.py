@@ -4,8 +4,10 @@ from .create_doc_element import create_doc_element
 from ..config import DOCUMENT_PREFIX
 
 
-def create_document(node: dict) -> str:
+def create_document(root: dict) -> str:
     doctype = DOCUMENT_PREFIX
-    html = create_doc_element(node)
+    if root == {}:
+        return ''
+    html = create_doc_element(root)
     Doc.indent(Doc.ElementTree(html), space='\t', level=0)
     return doctype + Doc.tostring(html, encoding='unicode', method='html')

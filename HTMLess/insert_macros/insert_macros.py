@@ -1,14 +1,15 @@
 from collections.abc import Callable
 from functools import partial
+from typing import Any
 
 from .find_sub_nodes import find_sub_nodes
 from .macro_finder import MacroFinder
 from .macro_inserters import (
-    insert_value_macro,
+    insert_any_macro,
     merge_dict_macro,
     merge_list_macro,
 )
-from ..types import Node, NodePath
+from ..types import NodePath
 from ..utils import dict_of_values_type
 
 _is_in_keys = MacroFinder(dict, lambda dct: enumerate(dct.keys()))
@@ -17,13 +18,13 @@ _is_in_values = MacroFinder(dict, lambda dct: dct.items())
 
 
 def _insert_macro(
-        node: dict,
+        root: dict,
         macros: dict,
         macro_finder: MacroFinder,
-        value_inserter: Callable[[Node, NodePath, Node], None]) -> None:
+        value_inserter: Callable[[dict, NodePath, Any], None]) -> None:
     for macro_name, macro_node in macros.items():
-        for path in find_sub_nodes(node, macro_name, macro_finder):
-            value_inserter(node, path, macro_node)
+        for path in find_sub_nodes(root, macro_name, macro_finder):
+            value_inserter(root, path, macro_node)
 
 
 def _insert_separed_macros(
@@ -31,18 +32,18 @@ def _insert_separed_macros(
         value_macros: dict,
         list_macros: dict,
         dict_macros: dict) -> None:
-    macro_inserter(dict_macros, _is_in_values, insert_value_macro)
-    macro_inserter(list_macros, _is_in_values, insert_value_macro)
-    macro_inserter(value_macros, _is_in_values, insert_value_macro)
+    macro_inserter(dict_macros, _is_in_values, insert_any_macro)
+    macro_inserter(list_macros, _is_in_values, insert_any_macro)
+    macro_inserter(value_macros, _is_in_values, insert_any_macro)
     macro_inserter(dict_macros, _is_in_keys, merge_dict_macro)
     macro_inserter(list_macros, _is_in_list, merge_list_macro)
-    macro_inserter(value_macros, _is_in_list, insert_value_macro)
+    macro_inserter(value_macros, _is_in_list, insert_any_macro)
 
 
-def insert_macros(node: dict, macros: dict) -> None:
+def insert_macros(root: dict, macros: dict) -> None:
     dict_macros = dict_of_values_type(macros, dict)
     list_macros = dict_of_values_type(macros, list)
     value_macros = dict_of_values_type(macros, str)
-    macro_inserter = partial(_insert_macro, node)
+    macro_inserter = partial(_insert_macro, root)
     _insert_separed_macros(
         macro_inserter, value_macros, list_macros, dict_macros)

@@ -1,5 +1,2 @@
-from ..types import Node
-
-
-def merge_nodes(node: Node, other: Node) -> dict:
+def merge_nodes(node: dict, other: dict) -> dict:
     return node
