@@ -1,6 +1,7 @@
 from typing import Any
 
 from ..config import CLASS_SEP, DEFAULT_TAG, TAG_KEY
+from ..types import Attrs, Children, Class, Tag
 from ..utils import (
     first_item,
     first_value,
@@ -11,7 +12,7 @@ from ..utils import (
 )
 
 
-def get_tag(obj: Any) -> str:
+def get_tag(obj: Any) -> Tag:
     return obj if isinstance(obj, str) and obj else DEFAULT_TAG
 
 
@@ -24,7 +25,7 @@ def get_text(obj: Any) -> str:
     return ''
 
 
-def get_class(obj: Any) -> set[str]:
+def get_class(obj: Any) -> Class:
     match obj:
         case str():
             return _get_str_class(obj)
@@ -33,7 +34,7 @@ def get_class(obj: Any) -> set[str]:
     return set()
 
 
-def get_attrs(obj: Any) -> dict[str, str]:
+def get_attrs(obj: Any) -> Attrs:
     match obj:
         case str():
             return {obj: ''}
@@ -44,7 +45,7 @@ def get_attrs(obj: Any) -> dict[str, str]:
     return {}
 
 
-def get_children(obj: Any) -> list[dict]:
+def get_children(obj: Any) -> Children:
     if isinstance(obj, list):
         return [
             _get_child_or_none(elem) for elem in obj
@@ -60,7 +61,7 @@ def _get_list_text(lst: list) -> str:
     )
 
 
-def _get_list_class(lst: list) -> set[str]:
+def _get_list_class(lst: list) -> Class:
     return {
         cls for classes in lst
         if isinstance(classes, str)
@@ -69,7 +70,7 @@ def _get_list_class(lst: list) -> set[str]:
     }
 
 
-def _get_str_class(s: str) -> set[str]:
+def _get_str_class(s: str) -> Class:
     return {
         cls for cls in s.split(CLASS_SEP)
         if cls
@@ -87,7 +88,7 @@ def _get_attr_or_none(obj: Any) -> tuple[str, str] | None:
     return None
 
 
-def _get_list_attrs(lst: list) -> dict[str, str]:
+def _get_list_attrs(lst: list) -> Attrs:
     return dict(filter(
         lambda elem: elem is not None,
         (_get_attr_or_none(elem) for elem in lst)

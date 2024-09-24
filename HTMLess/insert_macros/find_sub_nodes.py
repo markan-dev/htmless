@@ -8,8 +8,7 @@ def find_sub_nodes(
         node_name: str,
         macro_finder: MacroFinder,
         path: NodePath | None = None) -> list[NodePath]:
-    if path is None:
-        path = NodePath()
+    path = path or NodePath()
     found_dirs = []
     found_dir = macro_finder(node, path, node_name)
     if found_dir is not None:
