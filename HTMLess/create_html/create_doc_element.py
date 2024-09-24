@@ -16,18 +16,19 @@ from ..config import (
     TAG_KEY,
     TEXT_KEY
 )
+from ..types import Attrs, Children, Tag
 
 
 def _merge_class(attrs_class: str, class_: set[str]) -> str:
     attrs_class_ = get_class(attrs_class)
-    return CLASS_SEP.join(class_.union(attrs_class_))
+    return CLASS_SEP.join(sorted(class_.union(attrs_class_)))
 
 
 def _create_tag(
-        tag: str,
-        attrs: dict[str, str],
+        tag: Tag,
+        attrs: Attrs,
         text: str,
-        children: list[dict]) -> Doc.Element:
+        children: Children) -> Doc.Element:
     tag = Doc.Element(tag, attrs)
     tag.text = text
     for child in children:
