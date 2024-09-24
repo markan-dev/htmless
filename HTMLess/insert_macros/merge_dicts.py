@@ -73,4 +73,4 @@ def _merge_lists(lst: list, other: list) -> list:
 def _merge_strings(s: str, other: str, key: str) -> str:
     if key in (CLASS_KEY, CLASS_ATTR_KEY):
         return other + CLASS_SEP + s
-    return other
+    return s
