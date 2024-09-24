@@ -1,6 +1,5 @@
 from typing import Any
 
-from ..config import CLASS_ATTR_KEY, CLASS_KEY, CLASS_SEP
 from ..utils import (
     dict_to_list,
     first_key,
@@ -14,14 +13,13 @@ def merge_dicts(dct: dict, other: dict) -> dict:
         if key not in other:
             other[key] = value
         else:
-            other[key] = _merge_any(value, other[key], key)
+            other[key] = _merge_any(value, other[key])
     return other
 
-
-def _merge_str_with_any(s: str, obj: Any, key: str) -> Any:
+def _merge_str_with_any(s: str, obj: Any) -> Any:
     match obj:
         case str():
-            return _merge_strings(s, obj, key)
+            return _merge_strings(s, obj)
         case list():
             return _merge_lists([s], obj)
         case dict():
@@ -48,10 +46,10 @@ def _merge_dict_with_any(dct: dict, obj: Any) -> Any:
             return merge_dicts(dct, obj)
 
 
-def _merge_any(obj: Any, other: Any, key: str) -> Any:
+def _merge_any(obj: Any, other: Any) -> Any:
     match obj:
         case str():
-            return _merge_str_with_any(obj, other, key)
+            return _merge_str_with_any(obj, other)
         case list():
             return _merge_list_with_any(obj, other)
         case dict():
@@ -70,7 +68,5 @@ def _merge_lists(lst: list, other: list) -> list:
     return other + new_elements
 
 
-def _merge_strings(s: str, other: str, key: str) -> str:
-    if key in (CLASS_KEY, CLASS_ATTR_KEY):
-        return other + CLASS_SEP + s
-    return other
+def _merge_strings(s: str, _other: str) -> str:
+    return s
