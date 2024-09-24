@@ -35,5 +35,5 @@ def merge_list_macro(root: dict, path: NodePath, macro: list) -> None:
     lst.extend(copy)
 
 
-def merge_str_macro(root: dict, path: NodePath, macro: str) -> None:
+def insert_any_macro(root: dict, path: NodePath, macro: str) -> None:
     open_node_dir(root, path)[path[-1]] = macro
