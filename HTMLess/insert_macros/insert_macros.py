@@ -5,6 +5,7 @@ from typing import Any, Callable
 from .find_sub_nodes import find_sub_nodes
 from .macro_finder import MacroFinder
 from .merge_dicts import merge_dicts
+from ..config import MACRO_PARAM_PREFIX
 from ..types import NodePath
 from ..utils import (
     first_key,
@@ -20,23 +21,23 @@ _is_in_values = MacroFinder(dict, lambda dct: dct.items())
 
 
 def _insert_macro(
-        root: dict,
+        node: dict,
         macros: dict,
         macro_finder: MacroFinder,
         value_inserter: Callable[[dict, NodePath, Any], None]) -> bool:
     merged = False
     for macro_name, macro_node in macros.items():
-        for path in find_sub_nodes(root, macro_name, macro_finder):
-            value_inserter(root, path, macro_node)
+        for path in find_sub_nodes(node, macro_name, macro_finder):
+            value_inserter(node, path, macro_node)
             merged = True
     return merged
 
 
-def insert_macros(root: dict, macros: dict) -> None:
+def insert_macros(node: dict, macros: dict) -> None:
     dict_macros = get_dict_of_values_type(macros, dict)
     list_macros = get_dict_of_values_type(macros, list)
     str_macros = get_dict_of_values_type(macros, str)
-    inserter = partial(_insert_macro, root)
+    inserter = partial(_insert_macro, node)
     insert_separated_macros(inserter, dict_macros, list_macros, str_macros)
 
 
@@ -58,21 +59,23 @@ def insert_separated_macros(
     )): pass
 
 
-def merge_dict_macro(root: dict, path: NodePath, macro: dict) -> None:
+def merge_dict_macro(node: dict, path: NodePath, macro: dict) -> None:
     macro = deepcopy(macro)
-    dct = open_node_dir(root, path)
+    dct = open_node_dir(node, path)
     key = tuple(dct.keys())[path[-1]]
     macro_params = dct[key]
     if isinstance(macro_params, dict):
-        insert_macros(macro, macro_params)
+        insert_macros(macro, {
+            MACRO_PARAM_PREFIX + k: v for k, v in macro_params.items()
+        })
     del dct[key]
-    copy = dct.copy()
+    copy = deepcopy(dct)
     dct.clear()
     dct.update(merge_dicts(copy, macro))
 
 
-def merge_list_macro(root: dict, path: NodePath, macro: list) -> None:
-    lst = open_node_dir(root, path)
+def merge_list_macro(node: dict, path: NodePath, macro: list) -> None:
+    lst = open_node_dir(node, path)
     copy = deepcopy(lst)
     del copy[path[-1]]
     one_key_dicts_indexes = get_one_key_dict_indexes(copy)
@@ -89,5 +92,5 @@ def merge_list_macro(root: dict, path: NodePath, macro: list) -> None:
     lst.extend(copy)
 
 
-def insert_any_macro(root: dict, path: NodePath, macro: str) -> None:
-    open_node_dir(root, path)[path[-1]] = macro
+def insert_any_macro(node: dict, path: NodePath, macro: str) -> None:
+    open_node_dir(node, path)[path[-1]] = macro

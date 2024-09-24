@@ -22,30 +22,55 @@ from ..utils import (
 
 
 def _get_tag(obj: Any) -> str:
-    return obj if isinstance(obj, str) and obj != '' else DEFAULT_TAG
+    return obj if isinstance(obj, str) and obj else DEFAULT_TAG
+
+
+def _get_list_text(lst: list) -> str:
+    return '\n'.join(
+        line for line in lst
+        if isinstance(line, str) and line
+    )
 
 
 def _get_text(obj: Any) -> str:
-    return obj if isinstance(obj, str) else ''
+    match obj:
+        case str():
+            return obj
+        case list():
+            return _get_list_text(obj)
+    return ''
+
+
+def _get_list_class(lst: list) -> set[str]:
+    return {
+        cls for classes in lst
+        if isinstance(classes, str)
+        for cls in classes.split(CLASS_SEP)
+        if cls
+    }
+
+
+def _get_str_class(s: str) -> set[str]:
+    return {
+        cls for cls in s.split(CLASS_SEP)
+        if cls
+    }
 
 
 def _get_class(obj: Any) -> set[str]:
     match obj:
         case str():
-            return set(obj.split(CLASS_SEP))
+            return _get_str_class(obj)
         case list():
-            return {
-                cls for classes in obj
-                if isinstance(classes, str)
-                for cls in classes.split(CLASS_SEP)
-            }
+            return _get_list_class(obj)
     return set()
 
 
 def _get_attr_or_none(obj: Any) -> tuple[str, str] | None:
     match obj:
         case str():
-            return obj, ''
+            if obj:
+                return obj, ''
         case dict():
             if is_one_key_dict(obj):
                 return first_item(obj)
