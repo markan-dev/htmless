@@ -4,9 +4,9 @@ from typing import Any, Callable
 from .find_sub_nodes import find_sub_nodes
 from .macro_finder import MacroFinder
 from .macro_inserters import (
-    insert_any_macro,
     merge_dict_macro,
     merge_list_macro,
+    merge_str_macro,
 )
 from ..types import NodePath
 from ..utils import get_dict_of_values_type
@@ -26,24 +26,21 @@ def _insert_macro(
             value_inserter(root, path, macro_node)
 
 
-def _insert_separed_macros(
+def _insert_separated_macros(
         macro_inserter: Callable,
-        value_macros: dict,
+        dict_macros: dict,
         list_macros: dict,
-        dict_macros: dict) -> None:
+        str_macros: dict) -> None:
     macro_inserter(dict_macros, _is_in_keys, merge_dict_macro)
-    macro_inserter(dict_macros, _is_in_list, insert_any_macro)
     macro_inserter(list_macros, _is_in_list, merge_list_macro)
-    macro_inserter(value_macros, _is_in_list, insert_any_macro)
-    macro_inserter(dict_macros, _is_in_values, insert_any_macro)
-    macro_inserter(list_macros, _is_in_values, insert_any_macro)
-    macro_inserter(value_macros, _is_in_values, insert_any_macro)
+    macro_inserter(str_macros, _is_in_list, merge_str_macro)
+    macro_inserter(str_macros, _is_in_values, merge_str_macro)
 
 
 def insert_macros(root: dict, macros: dict) -> None:
     dict_macros = get_dict_of_values_type(macros, dict)
     list_macros = get_dict_of_values_type(macros, list)
-    value_macros = get_dict_of_values_type(macros, str)
+    str_macros = get_dict_of_values_type(macros, str)
     macro_inserter = partial(_insert_macro, root)
-    _insert_separed_macros(
-        macro_inserter, value_macros, list_macros, dict_macros)
+    _insert_separated_macros(
+        macro_inserter, dict_macros, list_macros, str_macros)

@@ -31,8 +31,9 @@ def get_dict_of_values_type(macros: dict, cls: type) -> Node:
 
 def list_to_dict(lst: list) -> dict:
     return dict(
-        first_item(elem) if is_one_key_dict(elem) else (elem, '')
+        (elem, '') if isinstance(elem, str) else first_item(elem)
         for elem in lst
+        if isinstance(elem, str) or is_one_key_dict(elem)
     )
 
 
