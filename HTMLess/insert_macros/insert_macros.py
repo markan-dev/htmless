@@ -1,12 +1,18 @@
+from copy import deepcopy
 from functools import partial
 from typing import Any, Callable
 
 from .find_sub_nodes import find_sub_nodes
 from .macro_finder import MacroFinder
-from .macro_inserters import (insert_any_macro, merge_dict_macro,
-                              merge_list_macro)
+from .merge_dicts import merge_dicts
 from ..types import NodePath
-from ..utils import get_dict_of_values_type
+from ..utils import (
+    first_key,
+    get_dict_of_values_type,
+    get_one_key_dict_indexes,
+    is_one_key_dict,
+    open_node_dir,
+)
 
 _is_in_keys = MacroFinder(dict, lambda dct: enumerate(dct.keys()))
 _is_in_list = MacroFinder(list, lambda lst: enumerate(lst))
@@ -26,26 +32,62 @@ def _insert_macro(
     return merged
 
 
-def _insert_separated_macros(
-        macro_inserter: Callable[[dict, MacroFinder, Callable], bool],
-        dict_macros: dict,
-        list_macros: dict,
-        str_macros: dict) -> None:
-    while any((
-        macro_inserter(dict_macros, _is_in_keys, merge_dict_macro),
-        macro_inserter(dict_macros, _is_in_list, insert_any_macro),
-        macro_inserter(list_macros, _is_in_list, merge_list_macro),
-        macro_inserter(str_macros, _is_in_list, insert_any_macro),
-        macro_inserter(dict_macros, _is_in_values, insert_any_macro),
-        macro_inserter(list_macros, _is_in_values, insert_any_macro),
-        macro_inserter(str_macros, _is_in_values, insert_any_macro),
-    )): pass
-
-
-
 def insert_macros(root: dict, macros: dict) -> None:
     dict_macros = get_dict_of_values_type(macros, dict)
     list_macros = get_dict_of_values_type(macros, list)
     str_macros = get_dict_of_values_type(macros, str)
     inserter = partial(_insert_macro, root)
-    _insert_separated_macros(inserter, dict_macros, list_macros, str_macros)
+    insert_separated_macros(inserter, dict_macros, list_macros, str_macros)
+
+
+def insert_separated_macros(
+        macro_inserter: Callable[[dict, MacroFinder, Callable], bool],
+        dict_macros: dict,
+        list_macros: dict,
+        str_macros: dict) -> None:
+    while any((
+        macro_inserter(*args) for args in (
+            (dict_macros, _is_in_keys, merge_dict_macro),
+            (dict_macros, _is_in_list, insert_any_macro),
+            (list_macros, _is_in_list, merge_list_macro),
+            (str_macros, _is_in_list, insert_any_macro),
+            (dict_macros, _is_in_values, insert_any_macro),
+            (list_macros, _is_in_values, insert_any_macro),
+            (str_macros, _is_in_values, insert_any_macro),
+        )
+    )): pass
+
+
+def merge_dict_macro(root: dict, path: NodePath, macro: dict) -> None:
+    macro = deepcopy(macro)
+    dct = open_node_dir(root, path)
+    key = tuple(dct.keys())[path[-1]]
+    macro_params = dct[key]
+    if isinstance(macro_params, dict):
+        insert_macros(macro, macro_params)
+    del dct[key]
+    copy = dct.copy()
+    dct.clear()
+    dct.update(merge_dicts(copy, macro))
+
+
+def merge_list_macro(root: dict, path: NodePath, macro: list) -> None:
+    lst = open_node_dir(root, path)
+    copy = deepcopy(lst)
+    del copy[path[-1]]
+    one_key_dicts_indexes = get_one_key_dict_indexes(copy)
+    new_elements = []
+    for elem in reversed(macro):
+        if is_one_key_dict(elem) and first_key(elem) in one_key_dicts_indexes:
+            index = one_key_dicts_indexes[first_key(elem)]
+            copy[index] = merge_dicts(copy[index], elem)
+        else:
+            new_elements.append(elem)
+    for elem in new_elements:
+        copy.insert(path[-1], elem)
+    lst.clear()
+    lst.extend(copy)
+
+
+def insert_any_macro(root: dict, path: NodePath, macro: str) -> None:
+    open_node_dir(root, path)[path[-1]] = macro

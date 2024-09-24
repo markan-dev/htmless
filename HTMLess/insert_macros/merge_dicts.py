@@ -16,6 +16,7 @@ def merge_dicts(dct: dict, other: dict) -> dict:
             other[key] = _merge_any(value, other[key])
     return other
 
+
 def _merge_str_with_any(s: str, obj: Any) -> Any:
     match obj:
         case str():
