@@ -27,51 +27,7 @@ MACROS:
               crossorigin: anonymous
               defer:
       - body:
-          class: $CLASS
           tag: body
-
-  CONTAINER:
-    class: container grid col-3
-
-  CARD:
-    class: card mb-3
-    attrs:
-      style: 'max-width: 18rem;'
-    child:
-      - header:
-          class:
-            - card-header
-            - $CLASS
-          text: $HEADER
-      - body:
-          class:
-          - card-body
-          - $CLASS
-          child:
-            - title:
-                tag: h5
-                class: card-title
-                text: $TITLE
-            - text:
-                tag: p
-                class: card-text
-                text: $TEXT
-
-  PARAMETRIZED_CARD:
-    - CARD:
-        CLASS: text-bg-primary
-        HEADER: Header
-        TITLE: Title
-        TEXT: Card Content
-
 
 HTML:
   DOCUMENT:
-    CLASS: text-bg-dark
-  attrs: ''
-  child:
-    - body:
-        child:
-          - PARAMETRIZED_CARD
-          - CARD:
-          - PARAMETRIZED_CARD
