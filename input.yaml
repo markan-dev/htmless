@@ -1,81 +1,68 @@
 MACROS:
-  DOCUMENT:
-    tag: html
-    attrs:
-      lang: en
-    child:
-      - head:
-          tag: head
-          child:
-          - tag: meta
-            attrs:
-              charset: utf-8
-          - tag: meta
-            attrs:
-              name: viewport
-              content: width=device-width, initial-scale=1
-          - tag: link
-            attrs:
-              href: https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css
-              rel: stylesheet
-              integrity: sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH
-              crossorigin: anonymous
-          - tag: script
-            attrs:
-              src: https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js
-              integrity: sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz
-              crossorigin: anonymous
-              defer:
-      - body:
-          class: $CLASS
-          tag: body
+    DOCUMENT:
+        tag: html
+        attrs:
+            lang: en
+        child:
+            - head:
+                  tag: head
+                  child:
+                      - tag: meta
+                        attrs:
+                            charset: utf-8
+                      - tag: meta
+                        attrs:
+                            name: viewport
+                            content: width=device-width, initial-scale=1
+            - body:
+                  class: $CLASS
+                  tag: body
 
-  CONTAINER:
-    class: container grid col-3
-    child: $CHILD
+    CONTAINER:
+        class: container grid col-3
+        child: $CHILD
 
-  CARD:
-    class: card mb-3
-    attrs:
-      style: 'max-width: 18rem;'
-    child:
-      - header:
-          class:
-            - card-header
-            - $CLASS
-          text: $HEADER
-      - body:
-          class:
-          - card-body
-          - $CLASS
-          child:
-            - title:
-                tag: h5
-                class: card-title
-                text: $TITLE
-            - text:
-                tag: p
-                class: card-text
-                text: $TEXT
-
+    CARD:
+        class: card mb-3
+        attrs:
+            style: "max-width: 18rem;"
+        child:
+            - header:
+                  class:
+                      - card-header
+                      - $CLASS
+                  text: $HEADER
+            - body:
+                  class:
+                      - card-body
+                      - $CLASS
+                  child:
+                      - title:
+                            tag: h5
+                            class: card-title
+                            text: $TITLE
+                      - text:
+                            tag: p
+                            class: card-text
+                            text: $TEXT
 
 HTML:
-  DOCUMENT:
-    CLASS: text-bg-dark
-  child:
-    - body:
-        child:
-          - CARD:
-              CLASS: text-bg-primary
-              HEADER: Header1
-              TITLE: Title1
-              TEXT: Card Content1
-          - CONTAINER:
-              CHILD: 
-                - CARD:
-                  class: 
-                      - extra
-                  child:
-                      - span
-                      - text_box:
-                          text: example_text
+    DOCUMENT:
+        CLASS: text-bg-dark
+    child:
+        - body:
+              child:
+                  - CARD:
+                        CLASS: text-bg-primary
+                        HEADER: Header1
+                        TITLE: Title1
+                        TEXT: Card Content1
+                  - CONTAINER:
+                        CHILD:
+                            - CARD:
+                              class:
+                                  - extra
+                              child:
+                                  - span
+                                  - text_box:
+                                        text: example_text
