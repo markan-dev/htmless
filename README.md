@@ -2,7 +2,279 @@
 
 ## Overview
 
-**HTMLess** is a tool that converts `yaml` to `html`. It works by inserting `dict`, `list`, and `value` macros and then building `html` tree.
+**HTMLess** is a tool that facilitates the conversion of `YAML` to `HTML` by utilizing a `macro-based` approach.
+
+### Getting started
+
+**HTMLess** will look for `HTML` and `MACROS` dicts in the [input.yaml](input.yaml) file.
+
+Each `key, value` pair in `MACROS` is equivalent to `MACRO_ID: MACRO_CONTENT`, e.g.
+
+```yaml
+CONTAINER:
+    class: container
+```
+
+**MACRO_ID**: `CONTAINER`
+
+**MACRO_CONTENT**: `{class: container}`
+
+In `HTML`, you define document structure. Here you can insert your `macros`.
+
+### Attributes
+
+Each macro can contain special keys that correspond to HTML attributes:
+
+| Parameter name | Type              | Description                  |
+| -------------- | ----------------- | ---------------------------- |
+| `tag`          | `str\|None`       | sets tagName (default `div`) |
+| `child`        | `list`            | adds children nodes          |
+| `text`         | `str\|list`       | sets `textContent`           |
+| `class`        | `str\|list`       | adds `classes`               |
+| `attrs`        | `str\|list\|dict` | sets additional attributes   |
+
+### `tag` and `child`
+
+**Empty**:
+
+```yaml
+HTML:
+    tag: html
+    child:
+        - body
+```
+
+**Anonymous**:
+
+```yaml
+HTML:
+    tag: html
+    child:
+        - tag: body
+          # more parameters...
+```
+
+**Named (id: `body_node`)**:
+
+```yaml
+HTML:
+    tag: html
+    child:
+        - body_node:
+              tag: body
+              # more parameters...
+```
+
+```html
+<!doctype html>
+<html>
+    <body></body>
+</html>
+```
+
+> **Note** `<!doctype html>` is added at the top automatically.
+
+### `text`
+
+**Single line**:
+
+```yaml
+HTML:
+    tag: html
+    text: "hello\nworld!"
+```
+
+**Multi line**:
+
+```yaml
+HTML:
+    tag: html
+    text:
+        - hello
+        - world!
+```
+
+```
+<!doctype html>
+<html>hello
+world!</html>
+```
+
+### `class`
+
+**String**:
+
+```yaml
+HTML:
+    tag: html
+    class: cls1 cls2 cls3
+```
+
+**List**:
+
+```yaml
+HTML:
+    tag: html
+    class:
+        - cls1
+        - cls2 cls3
+```
+
+```html
+<!doctype html>
+<html class="cls1 cls2 cls3"></html>
+```
+
+### `attrs`
+
+**Single**:
+
+```yaml
+HTML:
+    tag: html
+    attrs: attr1
+```
+
+```html
+<!doctype html>
+<html attr1=""></html>
+```
+
+**List**:
+
+```yaml
+HTML:
+    tag: html
+    attrs:
+        - attr1
+        - attr2: val
+```
+
+> **Note** when you use attibutes list you can override macro's attributes
+
+**Dict**:
+
+```yaml
+HTML:
+    tag: html
+    attrs:
+        attr1:
+        attr2: val
+```
+
+```html
+<!doctype html>
+<html attr1="" attr2="val"></html>
+```
+
+### Macros
+
+**String**:
+
+```yaml
+MACROS:
+    TAG: html
+
+HTML:
+    tag: TAG
+```
+
+```html
+<!doctype html>
+<html></html>
+```
+
+**List**:
+
+```yaml
+MACROS:
+    CLASS:
+        - cls1
+        - cls2
+
+HTML:
+    tag: html
+    class: CLASS
+```
+
+```html
+<!doctype html>
+<html class="cls1 cls2"></html>
+```
+
+**Dict**:
+
+```yaml
+MACROS:
+    LINK:
+        tag: a
+        text: click me
+        attrs:
+            href: "#"
+
+HTML:
+    tag: html
+    child:
+        - LINK
+```
+
+```html
+<!DOCTYPE html>
+<html>
+    <a href="#">click me</a>
+</html>
+```
+
+### Overriding Macro parameters
+
+...
+
+### Value Merging Rules
+
+When merging values, `HTMLess` follows specific rules:
+
+- **str + str**: first string is overwritten by a second string.
+- **list + str**: The str is appended to the list.
+- **list + list**: The two lists are merged into one.
+- **dict + str**: A `listdict` with the str appended.
+- **dict + list**: The result is a list.
+- **dict + dict**: The result is a list.
+
+> **Note** The order of merging does not matter.
+
+### Parameterized Macros
+
+To simplify the process of passing parameters, `HTMLess` allows the use of `parameterized macros`. By prefixing a value with a `$`, you indicate that it is a custom parameter rather than a static value.
+
+```yaml
+MACROS:
+    BUTTON_CONTAINER:
+        class: container
+        child:
+            - inner:
+                  tag: button
+                  class: $CLASS
+                  text: $TEXT
+HTML:
+    tag: html
+    child:
+        - BUTTON_CONTAINER:
+              CLASS:
+                  - cls1
+                  - cls2
+              TEXT: click me
+```
+
+```html
+<!doctype html>
+<html>
+    <div class="container">
+        <button class="cls1 cls2">click me</button>
+    </div>
+</html>
+```
+
+### Full example
 
 ```yaml
 MACROS:
@@ -78,7 +350,7 @@ HTML:
 will produce:
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="utf-8" />
