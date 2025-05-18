@@ -51,8 +51,6 @@ HTML:
 </html>
 ```
 
-> **Tip** `<!doctype html>` is added automatically.
-
 **Anonymous**:
 
 ```yaml
