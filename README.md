@@ -81,7 +81,12 @@ HTML:
 ```yaml
 HTML:
     tag: html
-    text: "hello\nworld!"
+    text: hello world!
+```
+
+```html
+<!doctype html>
+<html>hello world!</html>
 ```
 
 **Multi line**:
@@ -94,7 +99,7 @@ HTML:
         - world!
 ```
 
-```
+```html
 <!doctype html>
 <html>hello
 world!</html>
