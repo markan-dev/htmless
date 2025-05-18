@@ -44,6 +44,15 @@ HTML:
         - body
 ```
 
+```html
+<!doctype html>
+<html>
+    <body></body>
+</html>
+```
+
+> **Note** `<!doctype html>` is added automatically.
+
 **Anonymous**:
 
 ```yaml
@@ -51,7 +60,17 @@ HTML:
     tag: html
     child:
         - tag: body
-          # more parameters...
+          child:
+            - tag: span
+```
+
+```html
+<!doctype html>
+<html>
+    <body>
+        <span></span>
+    </body>
+</html>
 ```
 
 **Named (id: `body_node`)**:
@@ -62,17 +81,19 @@ HTML:
     child:
         - body_node:
               tag: body
-              # more parameters...
+              child:
+                - input_node:
+                    tag: input
 ```
 
 ```html
 <!doctype html>
 <html>
-    <body></body>
+    <body>
+        <input>
+    </body>
 </html>
 ```
-
-> **Note** `<!doctype html>` is added automatically.
 
 ### `text`
 
@@ -112,7 +133,12 @@ world!</html>
 ```yaml
 HTML:
     tag: html
-    class: cls1 cls2 cls3
+    class: cls1 cls2
+```
+
+```html
+<!doctype html>
+<html class="cls1 cls2"></html>
 ```
 
 **List**:
@@ -155,7 +181,10 @@ HTML:
         - attr2: val
 ```
 
-> **Note** when you use attibutes list you can override macro's attributes
+```html
+<!doctype html>
+<html attr1="" attr2="val"></html>
+```
 
 **Dict**:
 
@@ -163,13 +192,13 @@ HTML:
 HTML:
     tag: html
     attrs:
-        attr1:
-        attr2: val
+        attr1: val
+        attr2:
 ```
 
 ```html
 <!doctype html>
-<html attr1="" attr2="val"></html>
+<html attr1="val" attr2=""></html>
 ```
 
 ### Macros
