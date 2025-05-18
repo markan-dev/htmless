@@ -236,6 +236,24 @@ HTML:
 <html class="cls1 cls2"></html>
 ```
 
+```yaml
+MACROS:
+    CLASS:
+        - cls1
+        - cls2
+
+HTML:
+    tag: html
+    class: 
+        - CLASS
+        - cls3
+```
+
+```html
+<!doctype html>
+<html class="cls1 cls2 cls3"></html>
+```
+
 **Dict**:
 
 ```yaml
@@ -257,6 +275,24 @@ HTML:
 <html>
     <a href="#">click me</a>
 </html>
+```
+
+```yaml
+MACROS:
+    ATTRIBUTES:
+        attr1: val1
+        attr2: val2
+
+HTML:
+    tag: html
+    attrs:
+        ATTRIBUTES:
+        attr3: val3
+```
+
+```html
+<!doctype html>
+<html attr1="val1" attr2="val2" attr3="val3"></html>
 ```
 
 ### Overriding Macro parameters
