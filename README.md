@@ -61,7 +61,7 @@ HTML:
     child:
         - tag: body
           child:
-            - tag: span
+              - tag: span
 ```
 
 ```html
@@ -82,15 +82,15 @@ HTML:
         - body_node:
               tag: body
               child:
-                - input_node:
-                    tag: input
+                  - input_node:
+                        tag: input
 ```
 
 ```html
 <!doctype html>
 <html>
     <body>
-        <input>
+        <input />
     </body>
 </html>
 ```
@@ -107,7 +107,9 @@ HTML:
 
 ```html
 <!doctype html>
-<html>hello world!</html>
+<html>
+    hello world!
+</html>
 ```
 
 **Multi line**:
@@ -122,8 +124,9 @@ HTML:
 
 ```html
 <!doctype html>
-<html>hello
-world!</html>
+<html>
+    hello world!
+</html>
 ```
 
 ### `class`
@@ -229,53 +232,20 @@ MACROS:
 HTML:
     tag: html
     class: CLASS
+    child:
+        - class:
+              - CLASS
+              - cls3
 ```
 
 ```html
 <!doctype html>
-<html class="cls1 cls2"></html>
-```
-
-```yaml
-MACROS:
-    CLASS:
-        - cls1
-        - cls2
-
-HTML:
-    tag: html
-    class: 
-        - CLASS
-        - cls3
-```
-
-```html
-<!doctype html>
-<html class="cls1 cls2 cls3"></html>
+<html class="cls1 cls2">
+    <div class="cls1 cls2 cls3"></div>
+</html>
 ```
 
 **Dict**:
-
-```yaml
-MACROS:
-    LINK:
-        tag: a
-        text: click me
-        attrs:
-            href: "#"
-
-HTML:
-    tag: html
-    child:
-        - LINK
-```
-
-```html
-<!DOCTYPE html>
-<html>
-    <a href="#">click me</a>
-</html>
-```
 
 ```yaml
 MACROS:
@@ -285,17 +255,21 @@ MACROS:
 
 HTML:
     tag: html
-    attrs:
-        ATTRIBUTES:
-        attr3: val3
+    attrs: ATTRIBUTES
+    child:
+        - attrs:
+              ATTRIBUTES:
+              attr3: val3
 ```
 
 ```html
 <!doctype html>
-<html attr1="val1" attr2="val2" attr3="val3"></html>
+<html attr1="val1" attr2="val2">
+    <div attr1="val1" attr2="val2" attr3="val3"></div>
+</html>
 ```
 
-### Overriding Macro parameters
+### Overriding Macros
 
 ...
 
@@ -303,14 +277,12 @@ HTML:
 
 When merging values, `HTMLess` follows specific rules:
 
-- **str + str**: first string is overwritten by a second string.
-- **list + str**: The str is appended to the list.
-- **list + list**: The two lists are merged into one.
-- **dict + str**: A `listdict` with the str appended.
-- **dict + list**: The result is a list.
-- **dict + dict**: The result is a list.
-
-> **Note** The order of merging does not matter.
+- **str + str**: The second `str` is ignored.
+- **list + str**: The `str` is appended to the `list`.
+- **list + list**: Two `lists` are merged into one `list`.
+- **dict + str**: A `{str: None}` is appended to the `dict`.
+- **dict + list**: The `dict` is converted to `list` and merged with `list`.
+- **dict + dict**: Both `dicts` are converted to `lists` and merged.
 
 ### Parameterized Macros
 
