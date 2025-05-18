@@ -72,7 +72,7 @@ HTML:
 </html>
 ```
 
-> **Note** `<!doctype html>` is added at the top automatically.
+> **Note** `<!doctype html>` is added automatically.
 
 ### `text`
 
