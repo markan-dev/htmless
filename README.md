@@ -73,7 +73,7 @@ HTML:
 </html>
 ```
 
-**Named (id: `body_node`)**:
+**Named**:
 
 ```yaml
 HTML:
@@ -90,7 +90,7 @@ HTML:
 <!doctype html>
 <html>
     <body>
-        <input />
+        <input>
     </body>
 </html>
 ```
@@ -107,9 +107,7 @@ HTML:
 
 ```html
 <!doctype html>
-<html>
-    hello world!
-</html>
+<html>hello world!</html>
 ```
 
 **Multi line**:
@@ -124,9 +122,8 @@ HTML:
 
 ```html
 <!doctype html>
-<html>
-    hello world!
-</html>
+<html>hello
+world!</html>
 ```
 
 ### `class`
@@ -277,12 +274,12 @@ HTML:
 
 When merging values, `HTMLess` follows specific rules:
 
-- **str + str**: The second `str` is ignored.
-- **list + str**: The `str` is appended to the `list`.
-- **list + list**: Two `lists` are merged into one `list`.
-- **dict + str**: A `{str: None}` is appended to the `dict`.
-- **dict + list**: The `dict` is converted to `list` and merged with `list`.
-- **dict + dict**: Both `dicts` are converted to `lists` and merged.
+- **`str` + `str`**: The second `str` is ignored.
+- **`list` + `str`**: The `str` is appended to the `list`.
+- **`list` + `list`**: Two `lists` are merged into one `list`.
+- **`dict` + `str`**: A `{str: None}` is appended to the `dict`.
+- **`dict` + `list`**: The `dict` is converted to `list` and merged with `list`.
+- **`dict` + `dict`**: Both `dicts` are converted to `lists` and merged.
 
 ### Parameterized Macros
 
