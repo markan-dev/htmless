@@ -51,7 +51,7 @@ HTML:
 </html>
 ```
 
-> **Note** `<!doctype html>` is added automatically.
+> **Tip** `<!doctype html>` is added automatically.
 
 **Anonymous**:
 
