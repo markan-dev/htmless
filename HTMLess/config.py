@@ -7,7 +7,7 @@ MACRO_PARAM_PREFIX = '$'
 
 
 INDENT_DEPTH = 4
-DOCUMENT_PREFIX = '<!DOCTYPE html>\n'
+DOCUMENT_PREFIX = '<!doctype html>\n'
 DEFAULT_TAG = 'div'
 CLASS_ATTR_KEY = 'class'
 CLASS_SEP = ' '
