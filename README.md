@@ -281,7 +281,7 @@ HTML:
 </html>
 ```
 
-## Modyfying Macros
+## Modifying Macros
 
 ```yaml
 MACROS:
