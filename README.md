@@ -23,9 +23,9 @@ In `HTML`, you define document structure. Here you can insert your `macros`.
 
 ### Attributes
 
-Each macro can contain special keys that correspond to HTML attributes:
+Each macro can contain special keys that correspond to DOM attributes:
 
-| Param   | Type              | DOM           |
+| Name   | Type              | DOM           |
 | ------- | ----------------- | ------------- |
 | `tag`   | `str\|None`       | `tagName`     |
 | `child` | `list`            | `children`    |
