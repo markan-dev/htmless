@@ -319,6 +319,8 @@ HTML:
                   - cls2
 ```
 
+> **Note** When setting macro parameter values, you should omit the `$` sign.
+
 ```html
 <!doctype html>
 <html>
