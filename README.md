@@ -4,7 +4,7 @@
 
 **HTMLess** is a tool that facilitates the conversion of `YAML` to `HTML` by utilizing a `macro-based` approach.
 
-### Getting started
+## Getting started
 
 **HTMLess** will look for `HTML` and `MACROS` `dicts` in the [input.yaml](input.yaml) file.
 
@@ -22,7 +22,7 @@ MACROS:
 
 In `HTML dict`, you can define document structure. Here you can insert your `macros`.
 
-### Attributes
+## Attributes
 
 Each macro can contain special keys that correspond to `DOM` attributes:
 
@@ -34,9 +34,9 @@ Each macro can contain special keys that correspond to `DOM` attributes:
 | `class` | `str\|list`       | `className`   |
 | `attrs` | `str\|list\|dict` | `attributes`  |
 
-### `tag` and `child`
+## `tag` and `child`
 
-**Empty**:
+### Empty:
 
 ```yaml
 HTML:
@@ -52,7 +52,7 @@ HTML:
 </html>
 ```
 
-**Anonymous**:
+### Anonymous:
 
 ```yaml
 HTML:
@@ -72,7 +72,7 @@ HTML:
 </html>
 ```
 
-**Named**:
+### Named:
 
 ```yaml
 HTML:
@@ -94,7 +94,7 @@ HTML:
 </html>
 ```
 
-**Default**:
+### Default:
 
 ```yaml
 HTML:
@@ -110,9 +110,9 @@ HTML:
 </div>
 ```
 
-### `text`
+## `text`
 
-**Single line**:
+### Single line:
 
 ```yaml
 HTML:
@@ -125,7 +125,7 @@ HTML:
 <html>hello world!</html>
 ```
 
-**Multi line**:
+### Multi line:
 
 ```yaml
 HTML:
@@ -141,9 +141,9 @@ HTML:
 world!</html>
 ```
 
-### `class`
+## `class`
 
-**String**:
+### String:
 
 ```yaml
 HTML:
@@ -156,7 +156,7 @@ HTML:
 <html class="cls1 cls2"></html>
 ```
 
-**List**:
+### List:
 
 ```yaml
 HTML:
@@ -171,9 +171,9 @@ HTML:
 <html class="cls1 cls2 cls3"></html>
 ```
 
-### `attrs`
+## `attrs`
 
-**Single**:
+### Single:
 
 ```yaml
 HTML:
@@ -186,7 +186,7 @@ HTML:
 <html attr1=""></html>
 ```
 
-**List**:
+### List:
 
 ```yaml
 HTML:
@@ -201,7 +201,7 @@ HTML:
 <html attr1="" attr2="val"></html>
 ```
 
-**Dict**:
+### Dict:
 
 ```yaml
 HTML:
@@ -216,9 +216,9 @@ HTML:
 <html attr1="val" attr2=""></html>
 ```
 
-### Macros
+## Macros
 
-**String**:
+### String:
 
 ```yaml
 MACROS:
@@ -233,7 +233,7 @@ HTML:
 <html></html>
 ```
 
-**List**:
+### List:
 
 ```yaml
 MACROS:
@@ -257,7 +257,7 @@ HTML:
 </html>
 ```
 
-**Dict**:
+### Dict:
 
 ```yaml
 MACROS:
@@ -281,7 +281,7 @@ HTML:
 </html>
 ```
 
-### Modyfying Macros
+## Modyfying Macros
 
 ```yaml
 MACROS:
@@ -311,7 +311,7 @@ HTML:
 </html>
 ```
 
-### Parameterized Macros
+## Parameterized Macros
 
 To simplify the process of modifying parameters, **HTMLess** allows the use of `parameterized macros`. By prefixing a value with a `$`, you indicate that it is a custom parameter rather than a static value.
 
@@ -345,7 +345,7 @@ HTML:
 </html>
 ```
 
-### Full example
+## Full example
 
 ```yaml
 MACROS:
@@ -448,7 +448,7 @@ HTML:
 </html>
 ```
 
-### Limitations
+## Limitations
 
 > **Warning** **HTMLess** uses recursion, which limits its ability to handle a large number of macros.
 
