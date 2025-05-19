@@ -8,7 +8,7 @@
 
 **HTMLess** will look for `HTML` and `MACROS` `dicts` in the [input.yaml](input.yaml) file.
 
-Each `key: value` pair in `MACROS` is equivalent to `id: body`, e.g.
+Each `key: value` pair in `MACROS dict`  is equivalent to `id: body`, e.g.
 
 ```yaml
 MACROS:
@@ -20,7 +20,7 @@ MACROS:
 
 **body**: `{class: container}`
 
-In `HTML`, you can define document structure. Here you can insert your `macros`.
+In `HTML dict`, you can define document structure. Here you can insert your `macros`.
 
 ### Attributes
 
