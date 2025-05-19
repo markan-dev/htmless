@@ -313,10 +313,10 @@ HTML:
     tag: html
     child:
         - BUTTON_CONTAINER:
+              TEXT: click me
               CLASS:
                   - cls1
                   - cls2
-              TEXT: click me
 ```
 
 ```html
