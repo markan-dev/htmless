@@ -270,7 +270,7 @@ HTML:
     attrs: ATTRIBUTES
     child:
         - attrs:
-              ATTRIBUTES:
+              ATTRIBUTES: # Note the semicolon here.
               attr3: val3
 ```
 
@@ -281,20 +281,35 @@ HTML:
 </html>
 ```
 
-### Overriding Macros
+### Modyfying Macros
 
-...
+```yaml
+MACROS:
+    BUTTON:
+        tag: button
+        child:
+            - span_node:
+                  tag: span
+                  text: click me
 
-### Value Merging Rules
+HTML:
+    tag: html
+    child:
+        - BUTTON: # Note the semicolon here.
+          attrs: disabled
+          child:
+              - span_node:
+                    text: do not click
+```
 
-Merging values is performed according to specific rules:
-
-- **`str` and `str`**: The second `str` is ignored.
-- **`list` and `str`**: The `str` is appended to the `list`.
-- **`list` and `list`**: Two `lists` are merged into one `list`.
-- **`dict` and `str`**: A `{str: None}` is appended to the `dict`.
-- **`dict` and `list`**: The `dict` is converted to `list` and merged with `list`.
-- **`dict` and `dict`**: Both `dicts` are converted to `lists` and merged.
+```html
+<!doctype html>
+<html>
+    <button disabled="">
+        <span>do not click</span>
+    </button>
+</html>
+```
 
 ### Parameterized Macros
 
