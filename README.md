@@ -25,13 +25,13 @@ In `HTML`, you define document structure. Here you can insert your `macros`.
 
 Each macro can contain special keys that correspond to HTML attributes:
 
-| Parameter name | Type              | Description                  |
-| -------------- | ----------------- | ---------------------------- |
-| `tag`          | `str\|None`       | sets tagName (default `div`) |
-| `child`        | `list`            | adds children nodes          |
-| `text`         | `str\|list`       | sets `textContent`           |
-| `class`        | `str\|list`       | adds `classes`               |
-| `attrs`        | `str\|list\|dict` | sets additional attributes   |
+| Param   | Type              | DOM           |
+| ------- | ----------------- | ------------- |
+| `tag`   | `str\|None`       | `tagName`     |
+| `child` | `list`            | `children`    |
+| `text`  | `str\|list`       | `textContent` |
+| `class` | `str\|list`       | `className`   |
+| `attrs` | `str\|list\|dict` | `attributes`  |
 
 ### `tag` and `child`
 
@@ -91,6 +91,23 @@ HTML:
         <input>
     </body>
 </html>
+```
+
+**Default**:
+
+```yaml
+HTML:
+    # tag: div
+    child:
+        - tag: # div
+
+```
+
+```html
+<!doctype html>
+<div>
+    <div></div>
+</div>
 ```
 
 ### `text`
