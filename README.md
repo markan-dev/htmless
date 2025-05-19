@@ -289,12 +289,12 @@ HTML:
 
 Merging values is performed according to specific rules:
 
-- **`str` + `str`**: The second `str` is ignored.
-- **`list` + `str`**: The `str` is appended to the `list`.
-- **`list` + `list`**: Two `lists` are merged into one `list`.
-- **`dict` + `str`**: A `{str: None}` is appended to the `dict`.
-- **`dict` + `list`**: The `dict` is converted to `list` and merged with `list`.
-- **`dict` + `dict`**: Both `dicts` are converted to `lists` and merged.
+- **`str` and `str`**: The second `str` is ignored.
+- **`list` and `str`**: The `str` is appended to the `list`.
+- **`list` and `list`**: Two `lists` are merged into one `list`.
+- **`dict` and `str`**: A `{str: None}` is appended to the `dict`.
+- **`dict` and `list`**: The `dict` is converted to `list` and merged with `list`.
+- **`dict` and `dict`**: Both `dicts` are converted to `lists` and merged.
 
 ### Parameterized Macros
 
