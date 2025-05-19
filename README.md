@@ -6,26 +6,26 @@
 
 ### Getting started
 
-**HTMLess** will look for `HTML` and `MACROS` dicts in the [input.yaml](input.yaml) file.
+**HTMLess** will look for `HTML` and `MACROS` `dicts` in the [input.yaml](input.yaml) file.
 
-Each `key, value` pair in `MACROS` is equivalent to `MACRO_ID: MACRO_CONTENT`, e.g.
+Each `key, value` pair in `MACROS` is equivalent to `MACRO_ID: MACRO_BODY`, e.g.
 
 ```yaml
 CONTAINER:
     class: container
 ```
 
-**MACRO_ID**: `CONTAINER`
+**ID**: `CONTAINER`
 
-**MACRO_CONTENT**: `{class: container}`
+**BODY**: `{class: container}`
 
-In `HTML`, you define document structure. Here you can insert your `macros`.
+In `HTML`, you can define document structure. Here you can insert your `macros`.
 
 ### Attributes
 
-Each macro can contain special keys that correspond to DOM attributes:
+Each macro can contain special keys that correspond to `DOM` attributes:
 
-| Name   | Type              | DOM           |
+| Name    | Type              | DOM           |
 | ------- | ----------------- | ------------- |
 | `tag`   | `str\|None`       | `tagName`     |
 | `child` | `list`            | `children`    |
@@ -100,7 +100,6 @@ HTML:
     # tag: div
     child:
         - tag: # div
-
 ```
 
 ```html
@@ -287,7 +286,7 @@ HTML:
 
 ### Value Merging Rules
 
-When merging values, `HTMLess` follows specific rules:
+Merging values is performed according to specific rules:
 
 - **`str` + `str`**: The second `str` is ignored.
 - **`list` + `str`**: The `str` is appended to the `list`.
@@ -298,7 +297,7 @@ When merging values, `HTMLess` follows specific rules:
 
 ### Parameterized Macros
 
-To simplify the process of passing parameters, `HTMLess` allows the use of `parameterized macros`. By prefixing a value with a `$`, you indicate that it is a custom parameter rather than a static value.
+To simplify the process of modifying parameters, **HTMLess** allows the use of `parameterized macros`. By prefixing a value with a `$`, you indicate that it is a custom parameter rather than a static value.
 
 ```yaml
 MACROS:
@@ -327,6 +326,8 @@ HTML:
     </div>
 </html>
 ```
+
+> **Warning** **HTMLess** uses recursion, which limits its ability to handle a large number of macros.
 
 ### Full example
 
@@ -401,8 +402,6 @@ HTML:
                                         text: example_text
 ```
 
-will produce:
-
 ```html
 <!doctype html>
 <html lang="en">
@@ -439,7 +438,7 @@ will produce:
 
 ## Usage
 
-1. Fill the [input.yaml](input.yaml) file.
+1. Create an [input.yaml](input.yaml) file.
 
 1. Run:
 
