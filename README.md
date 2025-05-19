@@ -18,7 +18,7 @@ MACROS:
 
 In this case, the macro `id` is `CONTAINER`, and its `body` is `{class: container}`.
 
-In `HTML dict`, you can define document structure. Here you can insert your `macros`.
+In `HTML` dictionary, you can define document structure. Here you can insert your `macros`.
 
 ## Attributes
 
