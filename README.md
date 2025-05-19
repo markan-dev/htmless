@@ -8,7 +8,7 @@
 
 **HTMLess** will look for `HTML` and `MACROS` `dicts` in the [input.yaml](input.yaml) file.
 
-Each `key: value` pair in `MACROS dict`  is equivalent to `id: body`, e.g.
+Each `key: value` pair in `MACROS dict` is equivalent to `id: body`, e.g.
 
 ```yaml
 MACROS:
@@ -330,8 +330,6 @@ HTML:
 </html>
 ```
 
-> **Warning** **HTMLess** uses recursion, which limits its ability to handle a large number of macros.
-
 ### Full example
 
 ```yaml
@@ -434,6 +432,10 @@ HTML:
     </body>
 </html>
 ```
+
+### Limitations
+
+> **Warning** **HTMLess** uses recursion, which limits its ability to handle a large number of macros.
 
 ## Prerequisites
 
