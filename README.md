@@ -2,7 +2,7 @@
 
 ## Overview
 
-**HTMLess** is a tool that facilitates the conversion of any dictionary (in this example from a `YAML` file) to `HTML` by utilizing a `macro-based` approach.
+**HTMLess** is a tool that facilitates the conversion of any dictionary (in this example, from a `YAML` file) to `HTML` by utilizing a `macro-based` approach.
 
 ## Example script
 
