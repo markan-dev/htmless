@@ -1,7 +1,7 @@
 from typing import Any
 
 from .config import ATTRS_KEY, CHILDREN_KEY, CLASS_KEY, TAG_KEY
-from .types import Node, NodeItems, NodePath
+from .types import Node, NodeItems, NodePath, Attrs
 
 
 def open_node_dir(node: Node, path: NodePath) -> Node:
@@ -22,7 +22,7 @@ def serialize(obj: Any) -> str:
     return str(obj)
 
 
-def get_dict_of_values_type(macros: dict, cls: type) -> Node:
+def filter_dict_by_value_type(macros: dict, cls: type) -> Attrs:
     return {
         k: v for k, v in macros.items()
         if isinstance(v, cls)

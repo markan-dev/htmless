@@ -19,7 +19,7 @@ from ..config import (
 from ..types import Attrs, Children, Tag
 
 
-def _merge_class(attrs_class: str, class_: set[str]) -> str:
+def _merge_class(attrs_class: str | None, class_: set[str]) -> str:
     attrs_class_ = get_class(attrs_class)
     return CLASS_SEP.join(sorted(class_.union(attrs_class_)))
 
@@ -29,11 +29,11 @@ def _create_tag(
         attrs: Attrs,
         text: str,
         children: Children) -> Doc.Element:
-    tag = Doc.Element(tag, attrs)
-    tag.text = text
+    doc_tag = Doc.Element(tag, attrs)
+    doc_tag.text = text
     for child in children:
-        tag.append(create_doc_element(child))
-    return tag
+        doc_tag.append(create_doc_element(child))
+    return doc_tag
 
 
 def create_doc_element(properties: dict) -> Doc.Element:

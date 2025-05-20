@@ -9,7 +9,7 @@ from ..config import MACRO_PARAM_PREFIX
 from ..types import NodePath
 from ..utils import (
     first_key,
-    get_dict_of_values_type,
+    filter_dict_by_value_type,
     get_one_key_dict_indexes,
     is_one_key_dict,
     open_node_dir,
@@ -34,9 +34,9 @@ def _insert_macro(
 
 
 def insert_macros(node: dict, macros: dict) -> None:
-    dict_macros = get_dict_of_values_type(macros, dict)
-    list_macros = get_dict_of_values_type(macros, list)
-    str_macros = get_dict_of_values_type(macros, str)
+    dict_macros = filter_dict_by_value_type(macros, dict)
+    list_macros = filter_dict_by_value_type(macros, list)
+    str_macros = filter_dict_by_value_type(macros, str)
     inserter = partial(_insert_macro, node)
     insert_separated_macros(inserter, dict_macros, list_macros, str_macros)
 
@@ -50,10 +50,10 @@ def insert_separated_macros(
         macro_inserter(*args) for args in (
             (dict_macros, _is_in_keys, merge_dict_macro),
             (dict_macros, _is_in_list, insert_any_macro),
-            (list_macros, _is_in_list, merge_list_macro),
-            (str_macros, _is_in_list, insert_any_macro),
             (dict_macros, _is_in_values, insert_any_macro),
+            (list_macros, _is_in_list, merge_list_macro),
             (list_macros, _is_in_values, insert_any_macro),
+            (str_macros, _is_in_list, insert_any_macro),
             (str_macros, _is_in_values, insert_any_macro),
         )
     )): pass

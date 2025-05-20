@@ -3,9 +3,8 @@ from typing import Any
 from ..config import CLASS_SEP, DEFAULT_TAG, TAG_KEY
 from ..types import Attrs, Children, Class, Tag
 from ..utils import (
-    first_item,
     first_value,
-    get_dict_of_values_type,
+    filter_dict_by_value_type,
     has_special_key,
     is_one_key_dict,
     list_to_dict,
@@ -41,15 +40,15 @@ def get_attrs(obj: Any) -> Attrs:
         case list():
             return _get_list_attrs(obj)
         case dict():
-            return get_dict_of_values_type(obj, str)
+            return filter_dict_by_value_type(obj, str)
     return {}
 
 
 def get_children(obj: Any) -> Children:
     if isinstance(obj, list):
         return [
-            _get_child_or_none(elem) for elem in obj
-            if elem is not None
+            child for child in (_get_child_or_none(elem) for elem in obj)
+            if child is not None
         ]
     return []
 
@@ -82,17 +81,14 @@ def _get_attr_or_none(obj: Any) -> tuple[str, str] | None:
         case str():
             if obj:
                 return obj, ''
-        case dict():
-            if is_one_key_dict(obj):
-                return first_item(obj)
     return None
 
 
 def _get_list_attrs(lst: list) -> Attrs:
-    return dict(filter(
-        lambda elem: elem is not None,
-        (_get_attr_or_none(elem) for elem in lst)
-   ))
+    return dict(
+        item for item in (_get_attr_or_none(elem) for elem in lst)
+        if item is not None
+    )
 
 
 def _get_child_or_none(obj: Any) -> dict | None:
