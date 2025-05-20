@@ -16,7 +16,7 @@ I recommend copying the examples below and experimenting with them to see what i
 
 This script will look for `HTML` and `MACROS` dictionaries in the specified `input_file_path` and generate HTML output in the `output_file_path`.
 
-In the `MACROS` dictionary, each key-value pair represents an `id`: `body` structure. For example:
+In the `MACROS` dictionary, each `key`: `value` pair represents an `id`: `body` structure. For example:
 
 ```yaml
 MACROS:
