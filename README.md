@@ -491,8 +491,8 @@ def create_html(root: dict, macros: dict | None = None) -> str:
 ```
 
 - `root`: A `dictionary` representing the `document structure`.
-- `macros` An optional `dictionary` of `macros`.
-- It returns A `string` containing the generated `HTML` output.
+- `macros`: An optional `dictionary` of `macros`.
+- `return value`: A `string` containing the generated `HTML` output.
 
 ## License
 
