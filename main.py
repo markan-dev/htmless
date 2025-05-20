@@ -25,7 +25,7 @@ def _save_output(output: str, file_path: Path) -> None:
 
 def main() -> None:
     if len(sys.argv) < 3:
-        print("Usage: HTMLess <input_path> <output_path>")
+        print("Usage: python main.py <input_path> <output_path>")
         return
 
     input_path = Path(sys.argv[1])
