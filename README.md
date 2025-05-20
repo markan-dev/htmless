@@ -2,13 +2,21 @@
 
 ## Overview
 
-**HTMLess** is a tool that facilitates the conversion of `YAML` to `HTML` by utilizing a `macro-based` approach.
+**HTMLess** is a tool that facilitates the conversion of any dictionary (in this example, `YAML`) to `HTML` by utilizing a `macro-based` approach.
 
-## Getting started
+## Example script
 
-**HTMLess** will look for `HTML` and `MACROS` `dicts` in the [input.yaml](input.yaml) file.
+To better understand how it works, you can use the [example script](example.py):
 
-In the `MACROS` dictionary, each `key: value` pair represents an `id: body` structure. For example:
+```bash
+python example.py <input_file_path> <output_file_path>
+```
+
+I recommend copying the examples below and experimenting with them to see what is generated.
+
+This script will look for `HTML` and `MACROS` dictionaries in the specified `input_file_path` and generate HTML output in the `output_file_path`.
+
+In the `macros` dictionary, each key-value pair represents an `id`: `body` structure. For example:
 
 ```yaml
 MACROS:
@@ -459,15 +467,16 @@ HTML:
 
 ## Usage
 
-```bash
-python main.py <input_path> <output_path>
+**HTMLess** exports only the `create_html` function:
+
+```py
+def create_html(root: dict, macros: dict | None = None) -> str:
+    ...
 ```
 
-For example:
-
-```bash
-python main.py input.yaml output.html
-```
+- `root`: A `dictionary` representing the `document structure`.
+- `macros` An optional `dictionary` of `macros`.
+- It returns A `string` containing the generated `HTML` output.
 
 ## License
 
