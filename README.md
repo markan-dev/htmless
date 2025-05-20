@@ -95,7 +95,7 @@ HTML:
 <!doctype html>
 <html>
     <body>
-        <input />
+        <input>
     </body>
 </html>
 ```
@@ -128,9 +128,7 @@ HTML:
 
 ```html
 <!doctype html>
-<html>
-    hello world!
-</html>
+<html>hello world!</html>
 ```
 
 ### Multi line:
@@ -145,9 +143,8 @@ HTML:
 
 ```html
 <!doctype html>
-<html>
-    hello world!
-</html>
+<html>hello
+world!</html>
 ```
 
 ## `class`
