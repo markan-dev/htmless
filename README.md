@@ -6,7 +6,7 @@
 
 ## Example script
 
-To better understand how it works, you can use the [example script](example.py):
+To better understand how it works, you can use the example [script](example.py):
 
 ```bash
 python example.py <input_file_path> <output_file_path>
