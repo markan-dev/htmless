@@ -4,7 +4,7 @@ from ..insert_macros.remove_macro_properties import remove_macro_properties
 from ..utils import serialize_node_values
 
 
-def create_html(root: dict, macros: dict | None) -> str:
+def create_html(root: dict, macros: dict | None = None) -> str:
     macros = macros or {}
     serialize_node_values(root)
     serialize_node_values(macros)
