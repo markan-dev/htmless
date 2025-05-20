@@ -2,7 +2,7 @@
 
 ## Overview
 
-**HTMLess** is a tool that facilitates the conversion of any dictionary (in this example, `YAML`) to `HTML` by utilizing a `macro-based` approach.
+**HTMLess** is a tool that facilitates the conversion of any dictionary (in this example from a `YAML` file) to `HTML` by utilizing a `macro-based` approach.
 
 ## Example script
 
@@ -95,7 +95,7 @@ HTML:
 <!doctype html>
 <html>
     <body>
-        <input>
+        <input />
     </body>
 </html>
 ```
@@ -128,7 +128,9 @@ HTML:
 
 ```html
 <!doctype html>
-<html>hello world!</html>
+<html>
+    hello world!
+</html>
 ```
 
 ### Multi line:
@@ -143,8 +145,9 @@ HTML:
 
 ```html
 <!doctype html>
-<html>hello
-world!</html>
+<html>
+    hello world!
+</html>
 ```
 
 ## `class`
