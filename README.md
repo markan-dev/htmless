@@ -87,7 +87,7 @@ HTML:
 <!doctype html>
 <html>
     <body>
-        <input>
+        <input />
     </body>
 </html>
 ```
@@ -120,7 +120,9 @@ HTML:
 
 ```html
 <!doctype html>
-<html>hello world!</html>
+<html>
+    hello world!
+</html>
 ```
 
 ### Multi line:
@@ -135,8 +137,9 @@ HTML:
 
 ```html
 <!doctype html>
-<html>hello
-world!</html>
+<html>
+    hello world!
+</html>
 ```
 
 ## `class`
@@ -456,15 +459,15 @@ HTML:
 
 ## Usage
 
-1. Create an [input.yaml](input.yaml) file.
-
-1. Run:
-
 ```bash
-python main.py
+python main.py <input_path> <output_path>
 ```
 
-1. The `html` Result will be generated in the [output.html](output.html) file.
+For example:
+
+```bash
+python main.py input.yaml output.html
+```
 
 ## License
 

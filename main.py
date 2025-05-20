@@ -2,11 +2,10 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+import sys
 
 from HTMLess import create_html
 
-INPUT_PATH = Path('input.yaml')
-OUTPUT_PATH = Path('output.html')
 MACROS_KEY = 'MACROS'
 ROOT_KEY = 'HTML'
 
@@ -23,13 +22,19 @@ def _read_input(file_path: Path) -> dict:
 def _save_output(output: str, file_path: Path) -> None:
     file_path.write_text(output)
 
-
 def main() -> None:
-    input_ = _read_input(INPUT_PATH)
+    if len(sys.argv) < 3:
+        print("Usage: HTMLess <input_path> <output_path>")
+        return
+
+    input_path = Path(sys.argv[1])
+    output_path = Path(sys.argv[2])
+    input_ = _read_input(input_path)
     root = _get_dict(input_.get(ROOT_KEY))
     macros = _get_dict(input_.get(MACROS_KEY))
+
     html = create_html(root, macros)
-    _save_output(html, OUTPUT_PATH)
+    _save_output(html, output_path)
 
 
 if __name__ == '__main__':
