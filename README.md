@@ -8,6 +8,26 @@
 
 To better understand how it works, you can use the example [script](example.py):
 
+1. Create a venv:
+
+```bash
+python3 -m venv .venv
+```
+
+2. Activate it:
+
+```bash
+source .venv/bin/activate
+```
+
+3. Install required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Run the script:
+
 ```bash
 python example.py <input_file_path> <output_file_path>
 ```
@@ -464,7 +484,7 @@ HTML:
 
 ## Usage
 
-**HTMLess** exports only the `create_html` function:
+**HTMLess** exports the `create_html` function:
 
 ```py
 def create_html(root: dict, macros: dict | None = None) -> str:
