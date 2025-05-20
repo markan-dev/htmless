@@ -14,13 +14,14 @@ def _get_dict(obj: Any) -> dict:
     return obj if isinstance(obj, dict) else {}
 
 
-def _read_input(file_path: Path) -> dict:
+def _read_input(file_path: Path) -> Any:
     with file_path.open('r') as file:
-        return _get_dict(yaml.safe_load(file))
+        return yaml.safe_load(file)
 
 
 def _save_output(output: str, file_path: Path) -> None:
     file_path.write_text(output)
+
 
 def main() -> None:
     if len(sys.argv) < 3:
@@ -29,7 +30,7 @@ def main() -> None:
 
     input_path = Path(sys.argv[1])
     output_path = Path(sys.argv[2])
-    input_ = _read_input(input_path)
+    input_ = _get_dict(_read_input(input_path))
     root = _get_dict(input_.get(ROOT_KEY))
     macros = _get_dict(input_.get(MACROS_KEY))
 
