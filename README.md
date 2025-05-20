@@ -488,7 +488,6 @@ HTML:
 
 ```py
 def create_html(root: dict, macros: dict | None = None) -> str:
-    ...
 ```
 
 - `root`: A `dictionary` representing the `document structure`.
