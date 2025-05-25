@@ -138,7 +138,7 @@ HTML:
 
 ## `text`
 
-### Single line:
+### Single-line:
 
 ```yaml
 HTML:
@@ -151,7 +151,7 @@ HTML:
 <html>hello world!</html>
 ```
 
-### Multi line:
+### Multiline:
 
 ```yaml
 HTML:
