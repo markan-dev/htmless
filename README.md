@@ -2,7 +2,7 @@
 
 ## Overview
 
-**HTMLess** is a tool that facilitates the conversion of any dictionary (in this example, from a `YAML` file) to `HTML` by utilizing a `macro-based` approach.
+**HTMLess** is a tool that facilitates the conversion of any `dictionary` (in this example, from a `YAML` file) to `HTML` by utilizing a `macro-based` approach.
 
 ## Example script
 
@@ -53,7 +53,7 @@ In the `HTML` dictionary, you can define `document structure`. Here you can inse
 Each macro can contain special keys that correspond to `DOM` attributes:
 
 | Name    | Type              | DOM           |
-| ------- | ----------------- | ------------- |
+| :-----: | :---------------: | :-----------: |
 | `tag`   | `str\|None`       | `tagName`     |
 | `child` | `list`            | `children`    |
 | `text`  | `str\|list`       | `textContent` |
